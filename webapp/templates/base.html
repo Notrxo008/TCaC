@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Compliance-as-Code{% endblock %} · CaC Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">CaC</span>
+        <span class="brand-text">
+          <strong>Compliance-as-Code</strong>
+          <em>Traceable Governance Prototype</em>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('scan_view') }}" class="{% if request.endpoint == 'scan_view' %}active{% endif %}">New Scan</a>
+        <a href="{{ url_for('scenarios_view') }}" class="{% if request.endpoint and request.endpoint.startswith('scenarios') %}active{% endif %}">Scenarios</a>
+        <a href="{{ url_for('matrix_view') }}" class="{% if request.endpoint and request.endpoint.startswith('matrix') %}active{% endif %}">Matrix</a>
+        <a href="{{ url_for('requirements_view') }}" class="{% if request.endpoint == 'requirements_view' %}active{% endif %}">Requirements</a>
+        <a href="{{ url_for('history_view') }}" class="{% if request.endpoint == 'history_view' %}active{% endif %}">History <span class="badge">{{ history_count }}</span></a>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Traceable Compliance-as-Code Prototype</strong> ·
+        Research artifact for <em>"TCaC: Traceable Compliance-as-Code for Terraform Governance."</em>
+      </div>
+      <div class="footer-meta">Rendered {{ now }}</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

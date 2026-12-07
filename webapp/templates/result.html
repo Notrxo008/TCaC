@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Result {{ evidence.scan_id }}{% endblock %}
+
+{% block content %}
+<section class="page-head result-head">
+  <div>
+    <div class="crumb"><a href="{{ url_for('history_view') }}">History</a> / <span class="mono">{{ evidence.scan_id }}</span></div>
+    <h1>
+      Scan result
+      <span class="pill pill-{{ evidence.overall_result|lower }} pill-lg">{{ evidence.overall_result }}</span>
+    </h1>
+    <p class="lead">
+      {{ evidence.timestamp }} · Source: <span class="mono">{{ record.source }}</span>
+    </p>
+  </div>
+  <div class="result-actions">
+    <a class="btn btn-ghost" href="{{ url_for('result_json', scan_id=evidence.scan_id) }}">Download evidence.json</a>
+    <a class="btn btn-ghost" href="{{ url_for('result_markdown', scan_id=evidence.scan_id) }}">Download report.md</a>
+    <a class="btn btn-primary" href="{{ url_for('scan_view') }}">New scan →</a>
+  </div>
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total checks</div>
+    <div class="stat-value">{{ evidence.summary.total_checks }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Passed</div>
+    <div class="stat-value result-passed">{{ evidence.summary.passed }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Failed</div>
+    <div class="stat-value result-failed">{{ evidence.summary.failed }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Pass rate</div>
+    <div class="stat-value">
+      {% if evidence.summary.total_checks %}
+        {{ (100 * evidence.summary.passed // evidence.summary.total_checks) }}%
+      {% else %}0%{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-head"><h2>Pass vs. fail</h2></div>
+    <div class="card-body chart-wrap">
+      <canvas id="chart-overall"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Findings by severity</h2></div>
+    <div class="card-body chart-wrap">
+      <canvas id="chart-severity"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Findings</h2>
+    <div class="filters">
+      <input type="search" id="filter-text" placeholder="Filter by resource, requirement, policy…" />
+      <select id="filter-result">
+        <option value="">All results</option>
+        <option value="FAILED">Only failed</option>
+        <option value="PASSED">Only passed</option>
+      </select>
+      <select id="filter-severity">
+        <option value="">All severities</option>
+        <option>Critical</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body">
+    <table class="table findings">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Result</th>
+          <th>Severity</th>
+          <th>Requirement / Policy</th>
+          <th>Resource</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr class="row-summary" data-result="{{ r.result }}" data-severity="{{ r.severity }}">
+            <td><button class="toggle" aria-label="Expand">›</button></td>
+            <td><span class="pill pill-{{ r.result|lower }}">{{ r.result }}</span></td>
+            <td><span class="sev sev-{{ r.severity|lower }}">{{ r.severity }}</span></td>
+            <td>
+              <div class="mono">{{ r.requirement_id }} → {{ r.policy_id }}</div>
+              <div class="muted small">{{ r.source_framework }}</div>
+            </td>
+            <td class="mono">{{ r.resource }}</td>
+            <td>{{ r.reason }}</td>
+          </tr>
+          <tr class="row-detail" hidden>
+            <td></td>
+            <td colspan="5">
+              <dl class="trace-dl">
+                <dt>Legal / policy clause</dt>
+                <dd>{{ r.legal_or_policy_clause }}</dd>
+                <dt>Technical control</dt>
+                <dd>{{ r.technical_control }}</dd>
+                <dt>Remediation</dt>
+                <dd>{{ r.remediation }}</dd>
+                <dt>Evidence</dt>
+                <dd><pre><code>{{ r.evidence | tojson(indent=2) }}</code></pre></dd>
+              </dl>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.__SCAN_DATA__ = {
+    overall: {
+      passed: {{ evidence.summary.passed }},
+      failed: {{ evidence.summary.failed }}
+    },
+    severity: {{ severity | tojson }}
+  };
+  renderResultCharts(window.__SCAN_DATA__);
+  initFindingsTable();
+</script>
+{% endblock %}

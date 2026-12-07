@@ -1,0 +1,502 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "acl": "private",
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_logging.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "target_bucket": "acme-logs-prod"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::acme-data-prod\", \"arn:aws:s3:::acme-data-prod/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+          }
+        },
+        {
+          "address": "aws_iam_policy.scoped",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "scoped",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "scoped-read",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ScopedRead\", \"Effect\": \"Allow\", \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::acme-data-prod/*\"]}]}",
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_cloudtrail.audit",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "audit",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "org-audit-trail",
+            "enable_logging": true,
+            "is_multi_region_trail": true,
+            "enable_log_file_validation": true,
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.app",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "app-sg",
+            "ingress": [
+              {
+                "from_port": 443,
+                "to_port": 443,
+                "protocol": "tcp",
+                "cidr_blocks": [
+                  "10.0.0.0/16"
+                ]
+              }
+            ],
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "size": 100,
+            "encrypted": true,
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "engine": "postgres",
+            "storage_encrypted": true,
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "acl": "private",
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_versioning.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "versioning_configuration": [
+            {
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_logging.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_logging",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "target_bucket": "acme-logs-prod"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::acme-data-prod\", \"arn:aws:s3:::acme-data-prod/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.scoped",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "scoped",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "scoped-read",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ScopedRead\", \"Effect\": \"Allow\", \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::acme-data-prod/*\"]}]}",
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_cloudtrail.audit",
+      "mode": "managed",
+      "type": "aws_cloudtrail",
+      "name": "audit",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "org-audit-trail",
+          "enable_logging": true,
+          "is_multi_region_trail": true,
+          "enable_log_file_validation": true,
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_security_group.app",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "app",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app-sg",
+          "ingress": [
+            {
+              "from_port": 443,
+              "to_port": 443,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "10.0.0.0/16"
+              ]
+            }
+          ],
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "size": 100,
+          "encrypted": true,
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.app",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "app",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "engine": "postgres",
+          "storage_encrypted": true,
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "data",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "data",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.data.id",
+                "aws_s3_bucket.data"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "data",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.data.id",
+                "aws_s3_bucket.data"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_logging.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "data",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.data.id",
+                "aws_s3_bucket.data"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "data",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.data.id",
+                "aws_s3_bucket.data"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_iam_policy.scoped",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "scoped",
+          "expressions": {}
+        },
+        {
+          "address": "aws_cloudtrail.audit",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "audit",
+          "expressions": {}
+        },
+        {
+          "address": "aws_security_group.app",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "app",
+          "expressions": {}
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "expressions": {}
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

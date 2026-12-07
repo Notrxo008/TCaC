@@ -1,0 +1,55 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_security_group.sg",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "sg",
+          "values": {
+            "name": "sg",
+            "ingress": []
+          }
+        },
+        {
+          "address": "aws_security_group_rule.r",
+          "mode": "managed",
+          "type": "aws_security_group_rule",
+          "name": "r",
+          "values": {
+            "type": "egress",
+            "from_port": 22,
+            "to_port": 22,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_security_group.sg",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "sg",
+          "expressions": {}
+        },
+        {
+          "address": "aws_security_group_rule.r",
+          "mode": "managed",
+          "type": "aws_security_group_rule",
+          "name": "r",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2119 @@
+{
+  "engine": "v2",
+  "files": 15,
+  "by_batch": {
+    "A-development": {
+      "files": 9,
+      "units": 114,
+      "indeterminate": 1,
+      "confusion": {
+        "tp": 79,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "n": 109,
+        "abstained": 4,
+        "coverage": 0.9646017699115044,
+        "positives": 79,
+        "negatives": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9536,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9536,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.8865,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.7247706422018348,
+          "recall": 1.0,
+          "f1": 0.8404255319148937,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_fail": {
+        "tp": 79,
+        "fp": 4,
+        "fn": 0,
+        "tn": 30,
+        "n": 113,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 79,
+        "negatives": 34,
+        "precision": 0.9518072289156626,
+        "recall": 1.0,
+        "f1": 0.9753086419753086,
+        "accuracy": 0.9646017699115044,
+        "specificity": 0.8823529411764706,
+        "balanced_accuracy": 0.9411764705882353,
+        "mcc": 0.916422341427118,
+        "precision_ci95": [
+          0.8825,
+          0.9811
+        ],
+        "recall_ci95": [
+          0.9536,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.7338,
+          0.9533
+        ],
+        "all_positive_baseline": {
+          "precision": 0.6991150442477876,
+          "recall": 1.0,
+          "f1": 0.8229166666666666,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_pass": {
+        "tp": 79,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "n": 113,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 79,
+        "negatives": 34,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9536,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9536,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.8985,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.6991150442477876,
+          "recall": 1.0,
+          "f1": 0.8229166666666666,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "crash_units": 0
+    },
+    "B-heldout": {
+      "files": 6,
+      "units": 31,
+      "indeterminate": 0,
+      "confusion": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "n": 31,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 28,
+        "negatives": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.8794,
+          1.0
+        ],
+        "recall_ci95": [
+          0.8794,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.4385,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.9032258064516129,
+          "recall": 1.0,
+          "f1": 0.9491525423728814,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_fail": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "n": 31,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 28,
+        "negatives": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.8794,
+          1.0
+        ],
+        "recall_ci95": [
+          0.8794,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.4385,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.9032258064516129,
+          "recall": 1.0,
+          "f1": 0.9491525423728814,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_pass": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "n": 31,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 28,
+        "negatives": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.8794,
+          1.0
+        ],
+        "recall_ci95": [
+          0.8794,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.4385,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.9032258064516129,
+          "recall": 1.0,
+          "f1": 0.9491525423728814,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "crash_units": 0
+    }
+  },
+  "file_errors": {},
+  "units": 145,
+  "indeterminate": 1,
+  "confusion": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "tn": 33,
+    "n": 140,
+    "abstained": 4,
+    "coverage": 0.9722222222222222,
+    "positives": 107,
+    "negatives": 33,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "specificity": 1.0,
+    "balanced_accuracy": 1.0,
+    "mcc": 1.0,
+    "precision_ci95": [
+      0.9653,
+      1.0
+    ],
+    "recall_ci95": [
+      0.9653,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.8957,
+      1.0
+    ],
+    "all_positive_baseline": {
+      "precision": 0.7642857142857142,
+      "recall": 1.0,
+      "f1": 0.8663967611336032,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "confusion_indet_as_fail": {
+    "tp": 107,
+    "fp": 4,
+    "fn": 0,
+    "tn": 33,
+    "n": 144,
+    "abstained": 0,
+    "coverage": 1.0,
+    "positives": 107,
+    "negatives": 37,
+    "precision": 0.963963963963964,
+    "recall": 1.0,
+    "f1": 0.9816513761467891,
+    "accuracy": 0.9722222222222222,
+    "specificity": 0.8918918918918919,
+    "balanced_accuracy": 0.9459459459459459,
+    "mcc": 0.927227935049105,
+    "precision_ci95": [
+      0.911,
+      0.9859
+    ],
+    "recall_ci95": [
+      0.9653,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.7529,
+      0.9571
+    ],
+    "all_positive_baseline": {
+      "precision": 0.7430555555555556,
+      "recall": 1.0,
+      "f1": 0.852589641434263,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "confusion_indet_as_pass": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "tn": 37,
+    "n": 144,
+    "abstained": 0,
+    "coverage": 1.0,
+    "positives": 107,
+    "negatives": 37,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "specificity": 1.0,
+    "balanced_accuracy": 1.0,
+    "mcc": 1.0,
+    "precision_ci95": [
+      0.9653,
+      1.0
+    ],
+    "recall_ci95": [
+      0.9653,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.9059,
+      1.0
+    ],
+    "all_positive_baseline": {
+      "precision": 0.7430555555555556,
+      "recall": 1.0,
+      "f1": 0.852589641434263,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "predicted_indeterminate": [
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "INDET",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "INDETERMINATE"
+    }
+  ],
+  "missing_units": 2,
+  "crash_units": 0,
+  "false_positives": [],
+  "false_negatives": [],
+  "by_policy": {
+    "POL-001": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "n": 23,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 21,
+      "negatives": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.8454,
+        1.0
+      ],
+      "recall_ci95": [
+        0.8454,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.3424,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.9130434782608695,
+        "recall": 1.0,
+        "f1": 0.9545454545454546,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-002": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "n": 19,
+      "abstained": 4,
+      "coverage": 0.8260869565217391,
+      "positives": 12,
+      "negatives": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.7575,
+        1.0
+      ],
+      "recall_ci95": [
+        0.7575,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.6457,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.631578947368421,
+        "recall": 1.0,
+        "f1": 0.7741935483870968,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-004": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "n": 7,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 1,
+      "negatives": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.2065,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2065,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.6097,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.14285714285714285,
+        "recall": 1.0,
+        "f1": 0.25,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-006": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "n": 23,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 20,
+      "negatives": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.8389,
+        1.0
+      ],
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.4385,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.8695652173913043,
+        "recall": 1.0,
+        "f1": 0.9302325581395349,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-007": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "n": 23,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 22,
+      "negatives": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.8513,
+        1.0
+      ],
+      "recall_ci95": [
+        0.8513,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.2065,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.9565217391304348,
+        "recall": 1.0,
+        "f1": 0.9777777777777777,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-008": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "n": 6,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 1,
+      "negatives": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.2065,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2065,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.5655,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1": 0.2857142857142857,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-009": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "n": 6,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 0,
+      "negatives": 6,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": null,
+      "mcc": null,
+      "precision_ci95": null,
+      "recall_ci95": null,
+      "specificity_ci95": [
+        0.6097,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "balanced_accuracy": null
+      }
+    },
+    "POL-010": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "n": 1,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 1,
+      "negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "mcc": null,
+      "precision_ci95": [
+        0.2065,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2065,
+        1.0
+      ],
+      "specificity_ci95": null,
+      "all_positive_baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": null
+      }
+    },
+    "POL-011": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "n": 7,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 4,
+      "negatives": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.5101,
+        1.0
+      ],
+      "recall_ci95": [
+        0.5101,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.4385,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "POL-012": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "n": 1,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 1,
+      "negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "mcc": null,
+      "precision_ci95": [
+        0.2065,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2065,
+        1.0
+      ],
+      "specificity_ci95": null,
+      "all_positive_baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": null
+      }
+    },
+    "POL-013": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "n": 2,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 2,
+      "negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "mcc": null,
+      "precision_ci95": [
+        0.3424,
+        1.0
+      ],
+      "recall_ci95": [
+        0.3424,
+        1.0
+      ],
+      "specificity_ci95": null,
+      "all_positive_baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": null
+      }
+    },
+    "POL-015": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "n": 22,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 22,
+      "negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": null,
+      "balanced_accuracy": null,
+      "mcc": null,
+      "precision_ci95": [
+        0.8513,
+        1.0
+      ],
+      "recall_ci95": [
+        0.8513,
+        1.0
+      ],
+      "specificity_ci95": null,
+      "all_positive_baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "public-read ACL; nothing else declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "public-read ACL; nothing else declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "public-read ACL; nothing else declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "public-read ACL; nothing else declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "public-read ACL; nothing else declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "inline versioning enabled; inline logging with target_bucket reference",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "inline versioning enabled; inline logging with target_bucket reference",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "rationale": "inline versioning enabled; inline logging with target_bucket reference",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-007",
+      "expected": "PASSED",
+      "rationale": "inline versioning enabled; inline logging with target_bucket reference",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "inline versioning enabled; inline logging with target_bucket reference",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-001",
+      "expected": "PASSED",
+      "rationale": "inline aws:kms SSE and versioning",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "inline aws:kms SSE and versioning",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "rationale": "inline aws:kms SSE and versioning",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "inline aws:kms SSE and versioning",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "inline aws:kms SSE and versioning",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "rationale": "",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "s3:*, ec2:*, rds:* on * \u2014 broad, not *:*",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "rationale": "no IAM/STS escalation action",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "ec2/s3/lambda/cloudwatch wildcards, not *:*",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "rationale": "no IAM/STS escalation action",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_access_key.user",
+      "policy_id": "POL-010",
+      "expected": "FAILED",
+      "rationale": "static access key for IAM user",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.web-node",
+      "policy_id": "POL-008",
+      "expected": "FAILED",
+      "rationale": "22/tcp from 0.0.0.0/0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.web-node",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "only 22 and 80",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.default",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "rationale": "ingress managed by separate rules",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.default",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "ingress managed by separate rules",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.ingress",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "rationale": "3306 from VPC CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.ingress",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "3306 from VPC CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.egress",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "rationale": "egress, not ingress",
+      "predicted": "MISSING"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.egress",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "egress, not ingress",
+      "predicted": "MISSING"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_ebs_volume.web_host_storage",
+      "policy_id": "POL-012",
+      "expected": "FAILED",
+      "rationale": "encrypted not declared",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan__tfplan.json",
+      "resource": "aws_db_instance.default",
+      "policy_id": "POL-013",
+      "expected": "FAILED",
+      "rationale": "storage_encrypted=false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.foo",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "rationale": "source is a security group, not a CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.foo",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "source is a security group, not a CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.bar",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "rationale": "source is a security group, not a CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.bar",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "rationale": "source is a security group, not a CIDR",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB referencing the bucket id",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB referencing the bucket id",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB referencing the bucket id",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB referencing the bucket id",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB referencing the bucket id",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "aws_s3_bucket_acl public-read-write and PAB with all flags false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "aws_s3_bucket_acl public-read-write and PAB with all flags false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "aws_s3_bucket_acl public-read-write and PAB with all flags false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "aws_s3_bucket_acl public-read-write and PAB with all flags false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "aws_s3_bucket_acl public-read-write and PAB with all flags false",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "INDET",
+      "rationale": "bucket policy comes from a data source unknown at plan time",
+      "predicted": "INDETERMINATE"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_group_policy.fail_2",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "s3:Get*, iam:* \u2014 not *:*",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_group_policy.fail_2",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "rationale": "iam:* on *",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_policy.policy_pass",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "s3:* on *",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_policy.policy_pass",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "rationale": "no escalation action",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "iam:* is not *:*",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "rationale": "iam:* on *",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_user_policy.fail_3",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "rationale": "iam:* is not *:*",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_user_policy.fail_3",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "rationale": "iam:* on *",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "PASSED",
+      "rationale": "inline AES256; PAB with literal bucket",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "inline AES256; PAB with literal bucket",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "inline AES256; PAB with literal bucket",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "inline AES256; PAB with literal bucket",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "inline AES256; PAB with literal bucket",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-004",
+      "expected": "FAILED",
+      "rationale": "* on *",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "rationale": "* on * includes escalation actions",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "A-development",
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "complete PAB in same module referencing aws_s3_bucket.this; other sub-resources have count 0",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "UTF-16 LE file (Windows)",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "UTF-16 LE file (Windows)",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "UTF-16 LE file (Windows)",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "UTF-16 LE file (Windows)",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "UTF-16 LE file (Windows)",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "rationale": "",
+      "predicted": "PASSED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "rationale": "",
+      "predicted": "FAILED"
+    },
+    {
+      "batch": "B-heldout",
+      "file": "plan_tags__tfplan.json",
+      "resource": "aws_db_instance.default",
+      "policy_id": "POL-013",
+      "expected": "FAILED",
+      "rationale": "storage_encrypted=false",
+      "predicted": "FAILED"
+    }
+  ]
+}

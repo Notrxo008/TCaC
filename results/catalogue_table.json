@@ -1,0 +1,122 @@
+[
+ {
+  "rule": "POL-001",
+  "domain": "Storage",
+  "control": "S3 SSE declared",
+  "source": "Data-at-rest encryption policy (internal, direct)",
+  "checkov": "19",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-002",
+  "domain": "Storage",
+  "control": "No public ACL; full public-access block",
+  "source": "CIS v5 2.1.4 (benchmark, direct)",
+  "checkov": "2-6, 20, 57",
+  "severity": "Critical"
+ },
+ {
+  "rule": "POL-003",
+  "domain": "Governance",
+  "control": "Owner/Environment/DataClassification tags",
+  "source": "Resource tagging / ownership policy (internal, direct)",
+  "checkov": "\u2014",
+  "severity": "Medium"
+ },
+ {
+  "rule": "POL-004",
+  "domain": "Identity",
+  "control": "No Action * on Resource * (IAM)",
+  "source": "CIS v5 1.15 (benchmark, direct)",
+  "checkov": "62",
+  "severity": "Critical"
+ },
+ {
+  "rule": "POL-005",
+  "domain": "Audit",
+  "control": "Enabled multi-region CloudTrail exists",
+  "source": "CIS v5 3.1 (benchmark, direct)",
+  "checkov": "67, 251",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-006",
+  "domain": "Storage",
+  "control": "S3 versioning enabled",
+  "source": "Data protection / backup policy (internal, direct)",
+  "checkov": "21",
+  "severity": "Medium"
+ },
+ {
+  "rule": "POL-007",
+  "domain": "Storage",
+  "control": "S3 access logging",
+  "source": "Logging and monitoring policy (internal, direct)",
+  "checkov": "18",
+  "severity": "Medium"
+ },
+ {
+  "rule": "POL-008",
+  "domain": "Network",
+  "control": "No SSH/RDP from 0.0.0.0/0 or ::/0",
+  "source": "CIS v5 5.3/5.4 (benchmark, direct)",
+  "checkov": "24, 25",
+  "severity": "Critical"
+ },
+ {
+  "rule": "POL-009",
+  "domain": "Network",
+  "control": "No all-port/all-protocol public ingress",
+  "source": "Network segmentation policy (internal, direct)",
+  "checkov": "277",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-010",
+  "domain": "Identity",
+  "control": "No aws_iam_access_key in code",
+  "source": "CIS v5 1.20 (benchmark, informative)",
+  "checkov": "\u2014",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-011",
+  "domain": "Identity",
+  "control": "No escalation actions on Resource *",
+  "source": "NIST AC-6 (standard, partial)",
+  "checkov": "286",
+  "severity": "Critical"
+ },
+ {
+  "rule": "POL-012",
+  "domain": "Encryption",
+  "control": "EBS encrypted = true",
+  "source": "CIS v5 5.1.1 (benchmark, partial)",
+  "checkov": "3",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-013",
+  "domain": "Encryption",
+  "control": "RDS storage_encrypted = true",
+  "source": "CIS v5 2.2.1 (benchmark, direct)",
+  "checkov": "16",
+  "severity": "Critical"
+ },
+ {
+  "rule": "POL-014",
+  "domain": "Audit",
+  "control": "CloudTrail log-file validation",
+  "source": "CIS v5 3.2 (benchmark, direct)",
+  "checkov": "36",
+  "severity": "High"
+ },
+ {
+  "rule": "POL-015",
+  "domain": "Network",
+  "control": "Bucket policy denies non-TLS",
+  "source": "CIS v5 2.1.1 (benchmark, direct)",
+  "checkov": "379",
+  "severity": "High"
+ }
+]

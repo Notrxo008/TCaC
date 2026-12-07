@@ -1,0 +1,33 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ebs_volume.v",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "v",
+          "values": {
+            "size": 10,
+            "encrypted": true
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ebs_volume.v",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "v",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

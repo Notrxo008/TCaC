@@ -1,0 +1,32 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_access_key.k",
+          "mode": "managed",
+          "type": "aws_iam_access_key",
+          "name": "k",
+          "values": {
+            "user": "alice"
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_access_key.k",
+          "mode": "managed",
+          "type": "aws_iam_access_key",
+          "name": "k",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

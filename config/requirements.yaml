@@ -1,0 +1,203 @@
+# =============================================================================
+# TCaC Requirement Catalogue (v2)
+# -----------------------------------------------------------------------------
+# Each requirement links a written governance clause to a technical control and
+# to exactly one executable Policy-as-Code rule (mapped_policy_id).
+#
+# `sources` records WHERE the obligation comes from, typed as:
+#   law | regulation | standard | benchmark | internal_policy
+# and HOW STRONGLY the technical control implements it:
+#   direct      - the source states essentially this configuration requirement
+#   partial     - the control implements one part of a broader obligation
+#   informative - the source motivates the control but does not prescribe it
+# A PASS against a `partial` or `informative` source is NOT evidence that the
+# source obligation is met. CIS identifiers are verified against CIS AWS
+# Foundations Benchmark v5.0.0 (2025); NIST identifiers refer to SP 800-53 Rev. 5;
+# ISO/IEC 27001 identifiers refer to the 2022 Annex A.
+# =============================================================================
+catalogue_version: "2.0.0"
+
+requirements:
+
+  REQ-001:
+    domain: "Storage"
+    source_framework: "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24"
+    sources:
+      - {type: internal_policy, ref: "Data-at-rest encryption policy", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-28", mapping: partial}
+      - {type: standard, ref: "ISO/IEC 27001:2022 Annex A 8.24", mapping: informative}
+    legal_or_policy_clause: "Sensitive data storage must be encrypted at rest."
+    technical_control: "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration)."
+    severity: "High"
+    mapped_policy_id: "POL-001"
+    remediation: "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration."
+
+  REQ-002:
+    domain: "Storage"
+    source_framework: "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 2.1.4", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AC-3", mapping: partial}
+    legal_or_policy_clause: "Public access to sensitive data must be prevented."
+    technical_control: "S3 buckets must not carry a public ACL and must have a complete public-access block."
+    severity: "Critical"
+    mapped_policy_id: "POL-002"
+    remediation: "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true."
+
+  REQ-003:
+    domain: "Governance"
+    source_framework: "Internal tagging policy; NIST SP 800-53 CM-8"
+    sources:
+      - {type: internal_policy, ref: "Resource tagging / ownership policy", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 CM-8", mapping: informative}
+    legal_or_policy_clause: "All resources must be attributable to an owner and environment for governance."
+    technical_control: "All taggable resources must carry the required tags: Owner, Environment, DataClassification."
+    severity: "Medium"
+    mapped_policy_id: "POL-003"
+    remediation: "Add the required tags (Owner, Environment, DataClassification) to the resource definition."
+
+  REQ-004:
+    domain: "Identity"
+    source_framework: "CIS AWS Foundations v5.0.0 1.15; NIST SP 800-53 AC-6"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 1.15", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AC-6", mapping: partial}
+    legal_or_policy_clause: "Principle of least privilege must be enforced for identities."
+    technical_control: "IAM policy documents (managed or inline) must not allow Action='*' on Resource='*'."
+    severity: "Critical"
+    mapped_policy_id: "POL-004"
+    remediation: "Scope the IAM policy to specific actions and resources required by the workload."
+
+  REQ-005:
+    domain: "Audit"
+    source_framework: "CIS AWS Foundations v5.0.0 3.1; NIST SP 800-53 AU-2, AU-12; SOC 2 CC7.2"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 3.1", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AU-2/AU-12", mapping: partial}
+      - {type: standard, ref: "AICPA Trust Services Criteria CC7.2 (SOC 2)", mapping: informative}
+    legal_or_policy_clause: "Audit logs of management activity must be captured for accountability."
+    technical_control: "At least one enabled, multi-region CloudTrail must be defined."
+    severity: "High"
+    mapped_policy_id: "POL-005"
+    remediation: "Provision an aws_cloudtrail resource with enable_logging=true and is_multi_region_trail=true."
+
+  REQ-006:
+    domain: "Storage"
+    source_framework: "Internal policy; NIST SP 800-53 CP-9"
+    sources:
+      - {type: internal_policy, ref: "Data protection / backup policy", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 CP-9", mapping: informative}
+    legal_or_policy_clause: "Critical data must be protected against accidental or malicious overwrite."
+    technical_control: "S3 buckets must have versioning enabled."
+    severity: "Medium"
+    mapped_policy_id: "POL-006"
+    remediation: "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'."
+
+  REQ-007:
+    domain: "Storage"
+    source_framework: "Internal policy; NIST SP 800-53 AU-2"
+    sources:
+      - {type: internal_policy, ref: "Logging and monitoring policy", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AU-2", mapping: partial}
+    legal_or_policy_clause: "Access to storage resources must be logged for forensic review."
+    technical_control: "S3 buckets must have server-access logging enabled."
+    severity: "Medium"
+    mapped_policy_id: "POL-007"
+    remediation: "Attach aws_s3_bucket_logging pointing at a dedicated log bucket."
+
+  REQ-008:
+    domain: "Network"
+    source_framework: "CIS AWS Foundations v5.0.0 5.3, 5.4; NIST SP 800-53 SC-7"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 5.3 (0.0.0.0/0) and 5.4 (::/0)", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-7", mapping: partial}
+    legal_or_policy_clause: "Administrative ports must not be exposed to the public internet."
+    technical_control: "Security-group ingress (inline or standalone rules) must not allow SSH (22) or RDP (3389) from 0.0.0.0/0 or ::/0."
+    severity: "Critical"
+    mapped_policy_id: "POL-008"
+    remediation: "Restrict the ingress rule to a known corporate CIDR or VPN range; do not use 0.0.0.0/0 or ::/0."
+
+  REQ-009:
+    domain: "Network"
+    source_framework: "Internal network policy; NIST SP 800-53 SC-7(5)"
+    sources:
+      - {type: internal_policy, ref: "Network segmentation policy", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-7(5) deny by default", mapping: partial}
+    legal_or_policy_clause: "Default-allow-all ingress on security groups is prohibited."
+    technical_control: "Security-group ingress must not allow all protocols or the full port range from 0.0.0.0/0 or ::/0."
+    severity: "High"
+    mapped_policy_id: "POL-009"
+    remediation: "Replace the wide-open rule with explicit per-port rules scoped to a known source."
+
+  REQ-010:
+    domain: "Identity"
+    source_framework: "CIS AWS Foundations v5.0.0 1.20; NIST SP 800-53 IA-5"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 1.20 (central/federated identity)", mapping: informative}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 IA-5", mapping: partial}
+    legal_or_policy_clause: "Identities must not be authenticated with long-lived static credentials where avoidable."
+    technical_control: "aws_iam_access_key resources must not be defined in infrastructure code."
+    severity: "High"
+    mapped_policy_id: "POL-010"
+    remediation: "Use IAM roles + temporary STS credentials, SSO, or federated identity instead of static access keys."
+
+  REQ-011:
+    domain: "Identity"
+    source_framework: "NIST SP 800-53 AC-6"
+    sources:
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AC-6", mapping: partial}
+    legal_or_policy_clause: "IAM policies must not grant privilege-escalation primitives."
+    technical_control: "IAM policy documents must not allow privilege-escalation actions (e.g. iam:PassRole, iam:CreatePolicyVersion, iam:Attach*Policy, iam:Put*Policy), including via wildcards, on Resource='*'."
+    severity: "Critical"
+    mapped_policy_id: "POL-011"
+    remediation: "Restrict privilege-escalation actions to specific role ARNs; never combine them with Resource='*'."
+
+  REQ-012:
+    domain: "Encryption"
+    source_framework: "CIS AWS Foundations v5.0.0 5.1.1; NIST SP 800-53 SC-28"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 5.1.1 (account default EBS encryption)", mapping: partial}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-28", mapping: partial}
+    legal_or_policy_clause: "Block storage volumes must be encrypted at rest."
+    technical_control: "All aws_ebs_volume resources must declare encrypted = true."
+    severity: "High"
+    mapped_policy_id: "POL-012"
+    remediation: "Set encrypted = true on the aws_ebs_volume; supply a kms_key_id for customer-managed keys."
+
+  REQ-013:
+    domain: "Encryption"
+    source_framework: "CIS AWS Foundations v5.0.0 2.2.1; NIST SP 800-53 SC-28; GDPR Art. 32(1)(a)"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 2.2.1", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-28", mapping: partial}
+      - {type: regulation, ref: "Regulation (EU) 2016/679 (GDPR) Art. 32(1)(a)", mapping: informative}
+    legal_or_policy_clause: "Production databases storing personal data must be encrypted at rest."
+    technical_control: "All aws_db_instance resources must declare storage_encrypted = true."
+    severity: "Critical"
+    mapped_policy_id: "POL-013"
+    remediation: "Enable storage_encrypted = true on RDS instances and supply a CMK via kms_key_id."
+
+  REQ-014:
+    domain: "Audit"
+    source_framework: "CIS AWS Foundations v5.0.0 3.2; NIST SP 800-53 AU-9"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 3.2", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 AU-9", mapping: partial}
+    legal_or_policy_clause: "Audit log integrity must be tamper-evident."
+    technical_control: "aws_cloudtrail resources must enable log-file validation."
+    severity: "High"
+    mapped_policy_id: "POL-014"
+    remediation: "Set enable_log_file_validation = true on the aws_cloudtrail resource."
+
+  REQ-015:
+    domain: "Network"
+    source_framework: "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1"
+    sources:
+      - {type: benchmark, ref: "CIS AWS Foundations Benchmark v5.0.0 2.1.1", mapping: direct}
+      - {type: standard, ref: "NIST SP 800-53 Rev.5 SC-8", mapping: partial}
+      - {type: standard, ref: "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)", mapping: informative}
+    legal_or_policy_clause: "Data in transit to/from object storage must use TLS."
+    technical_control: "S3 bucket policies must deny requests with aws:SecureTransport=false."
+    severity: "High"
+    mapped_policy_id: "POL-015"
+    remediation: "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false."

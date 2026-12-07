@@ -1,0 +1,52 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "values": {
+            "bucket": "edge-bucket"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.pab",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "pab",
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": false,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true,
+            "bucket": "edge-bucket"
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.pab",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "pab",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "scenarios": [
+    {
+      "file": "00_baseline_compliant.json",
+      "name": "Baseline \u2014 fully compliant",
+      "description": "Every resource is configured to satisfy every active policy.",
+      "expected_failed_policies": []
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "name": "Baseline \u2014 fully broken",
+      "description": "Maximally non-compliant: every policy should fail at least once.",
+      "expected_failed_policies": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-006",
+        "POL-007",
+        "POL-008",
+        "POL-009",
+        "POL-010",
+        "POL-011",
+        "POL-012",
+        "POL-013",
+        "POL-015"
+      ]
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "name": "POL-001 \u2014 S3 bucket without server-side encryption",
+      "description": "Encryption configuration removed from the data bucket.",
+      "expected_failed_policies": [
+        "POL-001"
+      ]
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "name": "POL-002 \u2014 S3 bucket with public ACL",
+      "description": "Bucket ACL set to public-read-write and public access block removed.",
+      "expected_failed_policies": [
+        "POL-002"
+      ]
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "name": "POL-003 \u2014 Resource missing required tags",
+      "description": "Security group has no tags at all.",
+      "expected_failed_policies": [
+        "POL-003"
+      ]
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "name": "POL-004 \u2014 IAM policy grants wildcard admin",
+      "description": "Inline IAM policy allows Action='*' on Resource='*'. Action='*' also grants every privilege-escalation action on Resource='*', so REQ-011 is violated as well.",
+      "expected_failed_policies": [
+        "POL-004",
+        "POL-011"
+      ]
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "name": "POL-005 \u2014 No CloudTrail defined",
+      "description": "The audit-trail resource has been removed.",
+      "expected_failed_policies": [
+        "POL-005"
+      ]
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "name": "POL-006 \u2014 S3 versioning not enabled",
+      "description": "The aws_s3_bucket_versioning sibling is missing.",
+      "expected_failed_policies": [
+        "POL-006"
+      ]
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "name": "POL-007 \u2014 S3 access logging not enabled",
+      "description": "The aws_s3_bucket_logging sibling is missing.",
+      "expected_failed_policies": [
+        "POL-007"
+      ]
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "name": "POL-008 \u2014 SSH open to 0.0.0.0/0",
+      "description": "Security group ingress allows port 22 from any IP.",
+      "expected_failed_policies": [
+        "POL-008"
+      ]
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "name": "POL-008 \u2014 RDP open to 0.0.0.0/0",
+      "description": "Security group ingress allows port 3389 from any IP.",
+      "expected_failed_policies": [
+        "POL-008"
+      ]
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "name": "POL-009 \u2014 Wide-open ingress (all ports, all protocols)",
+      "description": "Security group allows protocol -1, port 0-65535 from 0.0.0.0/0. POL-008 also fires because the wide-open range subsumes SSH/RDP.",
+      "expected_failed_policies": [
+        "POL-008",
+        "POL-009"
+      ]
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "name": "POL-010 \u2014 Long-lived IAM access key in code",
+      "description": "An aws_iam_access_key resource has been added for a human user.",
+      "expected_failed_policies": [
+        "POL-010"
+      ]
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "name": "POL-011 \u2014 Privilege-escalation IAM policy",
+      "description": "Policy grants iam:PassRole on Resource='*'.",
+      "expected_failed_policies": [
+        "POL-011"
+      ]
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "name": "POL-012 \u2014 EBS volume not encrypted",
+      "description": "encrypted=false on the data volume.",
+      "expected_failed_policies": [
+        "POL-012"
+      ]
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "name": "POL-013 \u2014 RDS storage not encrypted",
+      "description": "storage_encrypted=false on the application database.",
+      "expected_failed_policies": [
+        "POL-013"
+      ]
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "name": "POL-014 \u2014 CloudTrail without log-file validation",
+      "description": "enable_log_file_validation=false on the audit trail.",
+      "expected_failed_policies": [
+        "POL-014"
+      ]
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "name": "POL-015 \u2014 Bucket policy does not enforce TLS",
+      "description": "aws_s3_bucket_policy sibling is removed; non-TLS allowed.",
+      "expected_failed_policies": [
+        "POL-015"
+      ]
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "name": "Combo \u2014 Public, unencrypted, untagged bucket",
+      "description": "Classic catastrophic misconfiguration: public ACL + no encryption + no tags.",
+      "expected_failed_policies": [
+        "POL-001",
+        "POL-002",
+        "POL-003"
+      ]
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "name": "Combo \u2014 Network exposure (SSH + wide-open)",
+      "description": "SG exposes SSH AND has a wide-open ingress rule.",
+      "expected_failed_policies": [
+        "POL-008",
+        "POL-009"
+      ]
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "name": "Combo \u2014 Audit gaps (no trail + static keys)",
+      "description": "Both audit-related policies fail: no CloudTrail and a static access key exists.",
+      "expected_failed_policies": [
+        "POL-005",
+        "POL-010"
+      ]
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "name": "Combo \u2014 Data protection gaps",
+      "description": "Unencrypted EBS + unencrypted RDS + bucket missing TLS enforcement.",
+      "expected_failed_policies": [
+        "POL-012",
+        "POL-013",
+        "POL-015"
+      ]
+    }
+  ]
+}

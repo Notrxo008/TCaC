@@ -1,0 +1,308 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-data-prod",
+            "acl": "public-read-write",
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_iam_policy.scoped",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "scoped",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "scoped-read",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Admin\", \"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}, {\"Sid\": \"Esc\", \"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"*\"}]}",
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.app",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "app-sg",
+            "ingress": [
+              {
+                "from_port": 0,
+                "to_port": 65535,
+                "protocol": "-1",
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ]
+              },
+              {
+                "from_port": 22,
+                "to_port": 22,
+                "protocol": "tcp",
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ]
+              }
+            ],
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "size": 100,
+            "encrypted": false,
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "engine": "postgres",
+            "storage_encrypted": false,
+            "tags": {
+              "Owner": "platform@acme.com",
+              "Environment": "prod",
+              "DataClassification": "Confidential"
+            }
+          }
+        },
+        {
+          "address": "aws_iam_access_key.dev",
+          "mode": "managed",
+          "type": "aws_iam_access_key",
+          "name": "dev",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "user": "dev-user"
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-data-prod",
+          "acl": "public-read-write",
+          "tags": {}
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.scoped",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "scoped",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "scoped-read",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Admin\", \"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}, {\"Sid\": \"Esc\", \"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"*\"}]}",
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_security_group.app",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "app",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app-sg",
+          "ingress": [
+            {
+              "from_port": 0,
+              "to_port": 65535,
+              "protocol": "-1",
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ]
+            },
+            {
+              "from_port": 22,
+              "to_port": 22,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ]
+            }
+          ],
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "data",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "size": 100,
+          "encrypted": false,
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.app",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "app",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "engine": "postgres",
+          "storage_encrypted": false,
+          "tags": {
+            "Owner": "platform@acme.com",
+            "Environment": "prod",
+            "DataClassification": "Confidential"
+          }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_iam_access_key.dev",
+      "mode": "managed",
+      "type": "aws_iam_access_key",
+      "name": "dev",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "user": "dev-user"
+        },
+        "after_unknown": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "data",
+          "expressions": {}
+        },
+        {
+          "address": "aws_iam_policy.scoped",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "scoped",
+          "expressions": {}
+        },
+        {
+          "address": "aws_security_group.app",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "app",
+          "expressions": {}
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "expressions": {}
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "expressions": {}
+        },
+        {
+          "address": "aws_iam_access_key.dev",
+          "mode": "managed",
+          "type": "aws_iam_access_key",
+          "name": "dev",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

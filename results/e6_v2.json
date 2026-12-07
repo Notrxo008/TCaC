@@ -1,0 +1,150 @@
+{
+  "engine": "v2",
+  "reps_per_plan": 200,
+  "authored_all": {
+    "n": 4400,
+    "median_ms": 0.283306,
+    "p95_ms": 0.314677,
+    "max_ms": 0.614092
+  },
+  "per_plan": {
+    "00_baseline_compliant.json": {
+      "median_ms": 0.283321,
+      "p95_ms": 0.311135,
+      "min_ms": 0.267382,
+      "max_ms": 0.36455
+    },
+    "01_baseline_all_broken.json": {
+      "median_ms": 0.2865815,
+      "p95_ms": 0.312867,
+      "min_ms": 0.275889,
+      "max_ms": 0.33037
+    },
+    "02_pol001_s3_unencrypted.json": {
+      "median_ms": 0.2821905,
+      "p95_ms": 0.307092,
+      "min_ms": 0.267151,
+      "max_ms": 0.34345
+    },
+    "03_pol002_s3_public_acl.json": {
+      "median_ms": 0.2745305,
+      "p95_ms": 0.301975,
+      "min_ms": 0.26059,
+      "max_ms": 0.458931
+    },
+    "04_pol003_missing_tags.json": {
+      "median_ms": 0.28441700000000003,
+      "p95_ms": 0.311748,
+      "min_ms": 0.271823,
+      "max_ms": 0.397943
+    },
+    "05_pol004_wildcard_admin.json": {
+      "median_ms": 0.298885,
+      "p95_ms": 0.328748,
+      "min_ms": 0.288108,
+      "max_ms": 0.378671
+    },
+    "06_pol005_no_cloudtrail.json": {
+      "median_ms": 0.264814,
+      "p95_ms": 0.292644,
+      "min_ms": 0.253748,
+      "max_ms": 0.375189
+    },
+    "07_pol006_no_versioning.json": {
+      "median_ms": 0.274507,
+      "p95_ms": 0.305966,
+      "min_ms": 0.257969,
+      "max_ms": 0.460662
+    },
+    "08_pol007_no_access_logging.json": {
+      "median_ms": 0.2678615,
+      "p95_ms": 0.289662,
+      "min_ms": 0.255277,
+      "max_ms": 0.295783
+    },
+    "09_pol008_ssh_open_world.json": {
+      "median_ms": 0.287842,
+      "p95_ms": 0.315823,
+      "min_ms": 0.270927,
+      "max_ms": 0.334752
+    },
+    "10_pol008_rdp_open_world.json": {
+      "median_ms": 0.28644499999999995,
+      "p95_ms": 0.313628,
+      "min_ms": 0.27016,
+      "max_ms": 0.36884
+    },
+    "11_pol009_wide_open_ingress.json": {
+      "median_ms": 0.2889115,
+      "p95_ms": 0.317919,
+      "min_ms": 0.274704,
+      "max_ms": 0.410109
+    },
+    "12_pol010_static_access_key.json": {
+      "median_ms": 0.2763135,
+      "p95_ms": 0.299066,
+      "min_ms": 0.261447,
+      "max_ms": 0.309914
+    },
+    "13_pol011_priv_escalation.json": {
+      "median_ms": 0.2919465,
+      "p95_ms": 0.316508,
+      "min_ms": 0.27714,
+      "max_ms": 0.337076
+    },
+    "14_pol012_ebs_unencrypted.json": {
+      "median_ms": 0.28105800000000003,
+      "p95_ms": 0.306053,
+      "min_ms": 0.266042,
+      "max_ms": 0.329099
+    },
+    "15_pol013_rds_unencrypted.json": {
+      "median_ms": 0.2834475,
+      "p95_ms": 0.308364,
+      "min_ms": 0.267656,
+      "max_ms": 0.345473
+    },
+    "16_pol014_no_log_validation.json": {
+      "median_ms": 0.2803455,
+      "p95_ms": 0.307072,
+      "min_ms": 0.267116,
+      "max_ms": 0.371407
+    },
+    "17_pol015_no_tls_policy.json": {
+      "median_ms": 0.273089,
+      "p95_ms": 0.542689,
+      "min_ms": 0.256005,
+      "max_ms": 0.614092
+    },
+    "18_combo_public_unencrypted_bucket.json": {
+      "median_ms": 0.2746495,
+      "p95_ms": 0.301052,
+      "min_ms": 0.257958,
+      "max_ms": 0.324261
+    },
+    "19_combo_network_exposure.json": {
+      "median_ms": 0.29840449999999996,
+      "p95_ms": 0.33203,
+      "min_ms": 0.285465,
+      "max_ms": 0.391342
+    },
+    "20_combo_audit_gaps.json": {
+      "median_ms": 0.265907,
+      "p95_ms": 0.288988,
+      "min_ms": 0.251588,
+      "max_ms": 0.306002
+    },
+    "21_combo_data_protection_gaps.json": {
+      "median_ms": 0.27519899999999997,
+      "p95_ms": 0.302418,
+      "min_ms": 0.257592,
+      "max_ms": 0.367544
+    },
+    "external:plan__tfplan.json (55 resources)": {
+      "median_ms": 1.5145555000000002,
+      "p95_ms": 1.755362,
+      "min_ms": 1.414458,
+      "max_ms": 2.979465
+    }
+  }
+}

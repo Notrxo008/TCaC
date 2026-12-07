@@ -1,0 +1,85 @@
+{
+  "note": "Synthetic catalogue growth: requirement copies mapped N:1 onto the same 15 rules. Rules are code; adding rules is not measured here.",
+  "rows": [
+    {
+      "requirements": 15,
+      "plan": "scaled_100",
+      "resources": 100,
+      "engine_init_s": 8.431700007349718e-05,
+      "median_scan_s": 0.002011254999843004,
+      "reps": 10,
+      "findings": 173,
+      "report_bytes": 158318
+    },
+    {
+      "requirements": 15,
+      "plan": "real_55",
+      "resources": 55,
+      "engine_init_s": 8.431700007349718e-05,
+      "median_scan_s": 0.0014141625001684588,
+      "reps": 10,
+      "findings": 61,
+      "report_bytes": 55258
+    },
+    {
+      "requirements": 150,
+      "plan": "scaled_100",
+      "resources": 100,
+      "engine_init_s": 0.000507765999827825,
+      "median_scan_s": 0.015605223999955342,
+      "reps": 10,
+      "findings": 1730,
+      "report_bytes": 1590302
+    },
+    {
+      "requirements": 150,
+      "plan": "real_55",
+      "resources": 55,
+      "engine_init_s": 0.000507765999827825,
+      "median_scan_s": 0.006165385000031165,
+      "reps": 10,
+      "findings": 610,
+      "report_bytes": 549587
+    },
+    {
+      "requirements": 1500,
+      "plan": "scaled_100",
+      "resources": 100,
+      "engine_init_s": 0.004884146999984296,
+      "median_scan_s": 0.1735382929999787,
+      "reps": 10,
+      "findings": 17300,
+      "report_bytes": 15910115
+    },
+    {
+      "requirements": 1500,
+      "plan": "real_55",
+      "resources": 55,
+      "engine_init_s": 0.004884146999984296,
+      "median_scan_s": 0.05474518050004917,
+      "reps": 10,
+      "findings": 6100,
+      "report_bytes": 5492841
+    },
+    {
+      "requirements": 15000,
+      "plan": "scaled_100",
+      "resources": 100,
+      "engine_init_s": 0.05419074799988266,
+      "median_scan_s": 2.3126812670000163,
+      "reps": 3,
+      "findings": 173000,
+      "report_bytes": 159108218
+    },
+    {
+      "requirements": 15000,
+      "plan": "real_55",
+      "resources": 55,
+      "engine_init_s": 0.05419074799988266,
+      "median_scan_s": 0.7803903479998553,
+      "reps": 3,
+      "findings": 61000,
+      "report_bytes": 54925345
+    }
+  ]
+}

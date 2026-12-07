@@ -1,0 +1,39 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "resources": [
+    {
+      "address": "aws_s3_bucket.customer_data",
+      "type": "aws_s3_bucket",
+      "name": "customer_data",
+      "values": {
+        "bucket": "acme-customer-data-dev",
+        "acl": "public-read",
+        "tags": {
+          "Environment": "dev"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.full_admin",
+      "type": "aws_iam_policy",
+      "name": "full_admin",
+      "values": {
+        "name": "dev-full-admin",
+        "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"FullAdmin\",\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}]}",
+        "tags": {
+          "Owner": "dev-team@acme.com"
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.web",
+      "type": "aws_security_group",
+      "name": "web",
+      "values": {
+        "name": "web-sg",
+        "tags": {}
+      }
+    }
+  ]
+}

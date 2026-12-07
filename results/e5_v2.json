@@ -1,0 +1,25 @@
+{
+  "engine": "v2",
+  "findings": 437,
+  "complete_findings": 437,
+  "field_completeness": 1.0,
+  "missing_by_field": {},
+  "findings_with_empty_evidence_dict": 0,
+  "deterministic_replay": true,
+  "input_binding": {
+    "provenance_block_present": true,
+    "fields": [
+      "catalogue_version",
+      "engine_version",
+      "evidence_schema",
+      "plan_sha256",
+      "report_sha256",
+      "requirements_sha256",
+      "rules_sha256",
+      "terraform_version"
+    ],
+    "plan_digest_changes_on_tamper": true,
+    "catalogue_digest_stable": true,
+    "report_digest_verifies": true
+  }
+}

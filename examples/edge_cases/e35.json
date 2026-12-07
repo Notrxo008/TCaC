@@ -1,0 +1,49 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "values": {
+            "bucket": "edge-bucket"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.p",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "p",
+          "values": {
+            "bucket": "edge-bucket",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"DenyHTTP\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::edge-bucket\", \"arn:aws:s3:::edge-bucket/*\"], \"Condition\": {\"BoolIfExists\": {\"aws:SecureTransport\": \"false\"}}}]}"
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket_policy.p",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "p",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

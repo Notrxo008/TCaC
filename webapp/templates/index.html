@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>From governance clause<br/>to machine-checked evidence.</h1>
+    <p>
+      This prototype implements the <em>Traceable Compliance-as-Code Framework</em>:
+      legal requirements become Policy-as-Code, Terraform plans are validated
+      before deployment, and every finding is linked back to the originating
+      framework, clause, and remediation.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('scan_view') }}" class="btn btn-primary">Run a new scan →</a>
+      <a href="{{ url_for('requirements_view') }}" class="btn btn-ghost">Browse requirements</a>
+    </div>
+  </div>
+  <div class="hero-pipeline">
+    <ol class="pipeline">
+      <li><span>1</span>Legal / policy clause</li>
+      <li><span>2</span>Technical control</li>
+      <li><span>3</span>Policy-as-Code rule</li>
+      <li><span>4</span>Terraform plan validation</li>
+      <li><span>5</span>CI/CD pass &middot; fail</li>
+      <li><span>6</span>Machine-readable audit evidence</li>
+    </ol>
+  </div>
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Active requirements</div>
+    <div class="stat-value">{{ requirements|length }}</div>
+    <div class="stat-foot">Mapped to {{ requirements|length }} Policy-as-Code rules</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total scans run</div>
+    <div class="stat-value">{{ history_count }}</div>
+    <div class="stat-foot">Persisted as JSON audit records</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Latest result</div>
+    {% if latest %}
+      <div class="stat-value result-{{ latest.overall_result|lower }}">{{ latest.overall_result }}</div>
+      <div class="stat-foot">{{ latest.summary.passed }} passed · {{ latest.summary.failed }} failed</div>
+    {% else %}
+      <div class="stat-value muted">—</div>
+      <div class="stat-foot">No scans yet</div>
+    {% endif %}
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Frameworks covered</div>
+    <div class="stat-value">4+</div>
+    <div class="stat-foot">CIS · ISO 27001 · NIST · SOC 2</div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>How traceability works</h2>
+    </div>
+    <div class="card-body">
+      <p>Every audit finding carries the full chain back to its governance source:</p>
+      <pre class="trace"><code>requirement_id  ─►  policy_id
+        │
+        ├─ source_framework        (e.g. CIS AWS Foundations 1.16)
+        ├─ legal_or_policy_clause  (the original written rule)
+        ├─ technical_control       (what must be true in the cloud)
+        ├─ resource                (the specific Terraform resource)
+        ├─ result                  (PASSED · FAILED)
+        ├─ severity                (Critical · High · Medium · Low)
+        ├─ reason                  (why it failed)
+        ├─ remediation             (how to fix it)
+        └─ evidence                (raw values used for the decision)</code></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Recent scans</h2>
+      <a class="muted-link" href="{{ url_for('history_view') }}">View all →</a>
+    </div>
+    <div class="card-body">
+      {% if history %}
+        <table class="table table-tight">
+          <thead>
+            <tr><th>Scan</th><th>Result</th><th>Pass / Fail</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            {% for h in history %}
+              <tr>
+                <td><a href="{{ url_for('result_view', scan_id=h.scan_id) }}" class="mono">{{ h.scan_id }}</a></td>
+                <td><span class="pill pill-{{ h.overall_result|lower }}">{{ h.overall_result }}</span></td>
+                <td>{{ h.summary.passed }} / {{ h.summary.failed }}</td>
+                <td class="muted">{{ h.source }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">No scans yet. <a href="{{ url_for('scan_view') }}">Run your first one →</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Requirement catalogue (preview)</h2>
+    <a class="muted-link" href="{{ url_for('requirements_view') }}">Full catalogue →</a>
+  </div>
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Source framework</th><th>Clause</th><th>Severity</th><th>Policy</th></tr>
+      </thead>
+      <tbody>
+        {% for rid, r in requirements.items() %}
+          <tr>
+            <td class="mono">{{ rid }}</td>
+            <td>{{ r.source_framework }}</td>
+            <td>{{ r.legal_or_policy_clause }}</td>
+            <td><span class="sev sev-{{ r.severity|lower }}">{{ r.severity }}</span></td>
+            <td class="mono">{{ r.mapped_policy_id }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

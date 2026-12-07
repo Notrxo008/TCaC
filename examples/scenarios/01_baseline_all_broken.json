@@ -1,0 +1,97 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "resources": [
+    {
+      "address": "aws_s3_bucket.data",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "values": {
+        "bucket": "acme-data-prod",
+        "acl": "public-read-write",
+        "tags": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.scoped",
+      "type": "aws_iam_policy",
+      "name": "scoped",
+      "values": {
+        "name": "scoped-read",
+        "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Admin\", \"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}, {\"Sid\": \"Esc\", \"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"*\"}]}",
+        "tags": {
+          "Owner": "platform@acme.com",
+          "Environment": "prod",
+          "DataClassification": "Confidential"
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.app",
+      "type": "aws_security_group",
+      "name": "app",
+      "values": {
+        "name": "app-sg",
+        "ingress": [
+          {
+            "from_port": 0,
+            "to_port": 65535,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          },
+          {
+            "from_port": 22,
+            "to_port": 22,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "tags": {
+          "Owner": "platform@acme.com",
+          "Environment": "prod",
+          "DataClassification": "Confidential"
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "type": "aws_ebs_volume",
+      "name": "data",
+      "values": {
+        "size": 100,
+        "encrypted": false,
+        "tags": {
+          "Owner": "platform@acme.com",
+          "Environment": "prod",
+          "DataClassification": "Confidential"
+        }
+      }
+    },
+    {
+      "address": "aws_db_instance.app",
+      "type": "aws_db_instance",
+      "name": "app",
+      "values": {
+        "engine": "postgres",
+        "storage_encrypted": false,
+        "tags": {
+          "Owner": "platform@acme.com",
+          "Environment": "prod",
+          "DataClassification": "Confidential"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_access_key.dev",
+      "type": "aws_iam_access_key",
+      "name": "dev",
+      "values": {
+        "user": "dev-user"
+      }
+    }
+  ]
+}

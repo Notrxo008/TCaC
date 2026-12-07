@@ -1,0 +1,4722 @@
+{
+  "mapping": {
+    "POL-001": [
+      "CKV_AWS_19"
+    ],
+    "POL-002": [
+      "CKV2_AWS_6",
+      "CKV_AWS_20",
+      "CKV_AWS_57"
+    ],
+    "POL-004": [
+      "CKV_AWS_62"
+    ],
+    "POL-005": [
+      "CKV_AWS_67",
+      "CKV_AWS_251"
+    ],
+    "POL-006": [
+      "CKV_AWS_21"
+    ],
+    "POL-007": [
+      "CKV_AWS_18"
+    ],
+    "POL-008": [
+      "CKV_AWS_24",
+      "CKV_AWS_25"
+    ],
+    "POL-009": [
+      "CKV_AWS_277"
+    ],
+    "POL-011": [
+      "CKV_AWS_286"
+    ],
+    "POL-012": [
+      "CKV_AWS_3"
+    ],
+    "POL-013": [
+      "CKV_AWS_16"
+    ],
+    "POL-014": [
+      "CKV_AWS_36"
+    ],
+    "POL-015": [
+      "CKV_AWS_379"
+    ]
+  },
+  "no_or_weak_equivalent": {
+    "POL-003": "no built-in equivalent (organisation-specific tag schema; custom policy needed)",
+    "POL-005": "CKV_AWS_67/251 evaluate existing trails only; absence of any trail cannot be expressed as a per-resource check",
+    "POL-010": "no built-in equivalent for 'no aws_iam_access_key in code' (CKV_AWS_348 targets root keys, CKV_AWS_273 IAM users)",
+    "POL-015": "CKV_AWS_379 is attached to aws_s3_bucket_acl in the 3.3.19 catalogue; weak equivalence"
+  },
+  "comparable_policies": [
+    "POL-001",
+    "POL-002",
+    "POL-004",
+    "POL-005",
+    "POL-006",
+    "POL-007",
+    "POL-008",
+    "POL-009",
+    "POL-011",
+    "POL-012",
+    "POL-013",
+    "POL-014",
+    "POL-015"
+  ],
+  "authored": {
+    "checkov": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 10,
+      "tn": 250,
+      "n": 286,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 36,
+      "negatives": 250,
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193548,
+      "accuracy": 0.965034965034965,
+      "specificity": 1.0,
+      "balanced_accuracy": 0.8611111111111112,
+      "mcc": 0.8333333333333334,
+      "precision_ci95": [
+        0.8713,
+        1.0
+      ],
+      "recall_ci95": [
+        0.5601,
+        0.8415
+      ],
+      "specificity_ci95": [
+        0.9849,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.1258741258741259,
+        "recall": 1.0,
+        "f1": 0.2236024844720497,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "tcac_v2": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 250,
+      "n": 286,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 36,
+      "negatives": 250,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.9036,
+        1.0
+      ],
+      "recall_ci95": [
+        0.9036,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.9849,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.1258741258741259,
+        "recall": 1.0,
+        "f1": 0.2236024844720497,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "kappa_checkov_vs_tcac": 0.8196721311475408,
+    "checkov_not_evaluated": 28,
+    "tcac_indeterminate_excluded": 0,
+    "agree": 276,
+    "units_compared": 286,
+    "per_policy": {
+      "POL-001": {
+        "checkov": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "accuracy": 0.8636363636363636,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.5,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": [
+            0.0,
+            0.5615
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 19,
+        "units_compared": 22
+      },
+      "POL-002": {
+        "checkov": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-004": {
+        "checkov": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-005": {
+        "checkov": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "accuracy": 0.8636363636363636,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.5,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": [
+            0.0,
+            0.5615
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.0,
+        "checkov_not_evaluated": 3,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 19,
+        "units_compared": 22
+      },
+      "POL-006": {
+        "checkov": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-007": {
+        "checkov": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8389,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666666,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-008": {
+        "checkov": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 17,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 5,
+          "negatives": 17,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.5655,
+            1.0
+          ],
+          "recall_ci95": [
+            0.5655,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8157,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.22727272727272727,
+            "recall": 1.0,
+            "f1": 0.37037037037037035,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 17,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 5,
+          "negatives": 17,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.5655,
+            1.0
+          ],
+          "recall_ci95": [
+            0.5655,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8157,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.22727272727272727,
+            "recall": 1.0,
+            "f1": 0.37037037037037035,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-009": {
+        "checkov": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-011": {
+        "checkov": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "accuracy": 0.9545454545454546,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.8333333333333333,
+          "mcc": 0.7958224257542214,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2077,
+            0.9385
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.7755102040816328,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 21,
+        "units_compared": 22
+      },
+      "POL-012": {
+        "checkov": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-013": {
+        "checkov": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 0,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-014": {
+        "checkov": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 21,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 21,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8454,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.045454545454545456,
+            "recall": 1.0,
+            "f1": 0.08695652173913043,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 21,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 21,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8454,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.045454545454545456,
+            "recall": 1.0,
+            "f1": 0.08695652173913043,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 1.0,
+        "checkov_not_evaluated": 3,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 22,
+        "units_compared": 22
+      },
+      "POL-015": {
+        "checkov": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "accuracy": 0.8636363636363636,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.5,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": [
+            0.0,
+            0.5615
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 3,
+          "negatives": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8318,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.13636363636363635,
+            "recall": 1.0,
+            "f1": 0.24,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.0,
+        "checkov_not_evaluated": 22,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 19,
+        "units_compared": 22
+      }
+    }
+  },
+  "external": {
+    "checkov": {
+      "tp": 58,
+      "fp": 1,
+      "fn": 48,
+      "tn": 32,
+      "n": 139,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 106,
+      "negatives": 33,
+      "precision": 0.9830508474576272,
+      "recall": 0.5471698113207547,
+      "f1": 0.7030303030303029,
+      "accuracy": 0.6474820143884892,
+      "specificity": 0.9696969696969697,
+      "balanced_accuracy": 0.7584333905088623,
+      "mcc": 0.44495646808596356,
+      "precision_ci95": [
+        0.91,
+        0.997
+      ],
+      "recall_ci95": [
+        0.4524,
+        0.6386
+      ],
+      "specificity_ci95": [
+        0.8468,
+        0.9946
+      ],
+      "all_positive_baseline": {
+        "precision": 0.762589928057554,
+        "recall": 1.0,
+        "f1": 0.8653061224489796,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "tcac_v2": {
+      "tp": 106,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33,
+      "n": 139,
+      "abstained": 0,
+      "coverage": 1.0,
+      "positives": 106,
+      "negatives": 33,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "balanced_accuracy": 1.0,
+      "mcc": 1.0,
+      "precision_ci95": [
+        0.965,
+        1.0
+      ],
+      "recall_ci95": [
+        0.965,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.8957,
+        1.0
+      ],
+      "all_positive_baseline": {
+        "precision": 0.762589928057554,
+        "recall": 1.0,
+        "f1": 0.8653061224489796,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "kappa_checkov_vs_tcac": 0.3467919823535053,
+    "checkov_not_evaluated": 24,
+    "tcac_indeterminate_excluded": 4,
+    "agree": 90,
+    "units_compared": 139,
+    "units": 143,
+    "checkov_parse_errors": {}
+  },
+  "rows_authored": [
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "00_baseline_compliant.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-003",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-004",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-005",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-009",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-010",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-012",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-013",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "01_baseline_all_broken.json",
+      "policy": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "02_pol001_s3_unencrypted.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "03_pol002_s3_public_acl.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-003",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "04_pol003_missing_tags.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-004",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "05_pol004_wildcard_admin.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-005",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "06_pol005_no_cloudtrail.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "07_pol006_no_versioning.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "08_pol007_no_access_logging.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "09_pol008_ssh_open_world.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "10_pol008_rdp_open_world.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-009",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "11_pol009_wide_open_ingress.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-010",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "12_pol010_static_access_key.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-011",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "13_pol011_priv_escalation.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-012",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "14_pol012_ebs_unencrypted.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-013",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "15_pol013_rds_unencrypted.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-014",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "16_pol014_no_log_validation.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "17_pol015_no_tls_policy.json",
+      "policy": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-003",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "18_combo_public_unencrypted_bucket.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-009",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "19_combo_network_exposure.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-005",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-010",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-012",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-013",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "20_combo_audit_gaps.json",
+      "policy": "POL-015",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-003",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-005",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-010",
+      "expected": "PASSED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-012",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-013",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-014",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "21_combo_data_protection_gaps.json",
+      "policy": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    }
+  ],
+  "rows_external": [
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-007",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.data_science",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.financials",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.flowbucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.logs",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-006",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_s3_bucket.operations",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "checkov": "FAILED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_iam_access_key.user",
+      "policy_id": "POL-010",
+      "expected": "FAILED",
+      "checkov": "NO_EQUIVALENT",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.web-node",
+      "policy_id": "POL-008",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.web-node",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.default",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group.default",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.ingress",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.ingress",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.egress",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "MISSING"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_security_group_rule.egress",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "MISSING",
+      "tcac_v2": "MISSING"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_ebs_volume.web_host_storage",
+      "policy_id": "POL-012",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan__tfplan.json",
+      "resource": "aws_db_instance.default",
+      "policy_id": "POL-013",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "FAILED",
+      "tcac_v2": "INDETERMINATE"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "FAILED",
+      "tcac_v2": "INDETERMINATE"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "FAILED",
+      "tcac_v2": "INDETERMINATE"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "FAILED",
+      "tcac_v2": "INDETERMINATE"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "resource": "aws_s3_bucket.example_2",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.foo",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.foo",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.bar",
+      "policy_id": "POL-008",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_change_keys__tfplan.json",
+      "resource": "aws_security_group_rule.bar",
+      "policy_id": "POL-009",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "aws_s3_bucket.root_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.aws_s3_bucket.module_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_module.module.s3_submodule.aws_s3_bucket.submodule_bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "resource": "module.s3_bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "INDET",
+      "checkov": "MISSING",
+      "tcac_v2": "INDETERMINATE"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_group_policy.fail_2",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_group_policy.fail_2",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_policy.policy_pass",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_policy.policy_pass",
+      "policy_id": "POL-011",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_user_policy.fail_3",
+      "policy_id": "POL-004",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "resource": "aws_iam_user_policy.fail_3",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-001",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "resource": "aws_s3_bucket.example",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-004",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_iam_role_policy.fail_1",
+      "policy_id": "POL-011",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "resource": "aws_s3_bucket.s3-bucket",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-1.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "resource": "module.test.module.s3-bucket-2.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "resource": "aws_s3_bucket.b",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-002",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "resource": "aws_s3_bucket.data",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-001",
+      "expected": "FAILED",
+      "checkov": "PASSED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-002",
+      "expected": "PASSED",
+      "checkov": "PASSED",
+      "tcac_v2": "PASSED"
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-006",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-007",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "resource": "module.s3-bucket.aws_s3_bucket.this[0]",
+      "policy_id": "POL-015",
+      "expected": "FAILED",
+      "checkov": "MISSING",
+      "tcac_v2": "FAILED"
+    },
+    {
+      "file": "plan_tags__tfplan.json",
+      "resource": "aws_db_instance.default",
+      "policy_id": "POL-013",
+      "expected": "FAILED",
+      "checkov": "FAILED",
+      "tcac_v2": "FAILED"
+    }
+  ]
+}

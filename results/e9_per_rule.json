@@ -1,0 +1,255 @@
+{
+ "rows": [
+  {
+   "rule": "POL-001",
+   "checkov_ids": [
+    "CKV_AWS_19"
+   ],
+   "note": "CKV_AWS_19 passes buckets that declare no encryption (S3 default encryption); REQ-001 requires declared SSE",
+   "authored": {
+    "units": 22,
+    "agree": 19,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.0
+   },
+   "real": {
+    "units": 23,
+    "agree": 2,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.0
+   }
+  },
+  {
+   "rule": "POL-002",
+   "checkov_ids": [
+    "CKV2_AWS_6",
+    "CKV_AWS_20",
+    "CKV_AWS_57"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 19,
+    "agree": 19,
+    "tcac_indeterminate_excluded": 4,
+    "kappa": 1.0
+   }
+  },
+  {
+   "rule": "POL-004",
+   "checkov_ids": [
+    "CKV_AWS_62"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 7,
+    "agree": 7,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   }
+  },
+  {
+   "rule": "POL-005",
+   "checkov_ids": [
+    "CKV_AWS_67",
+    "CKV_AWS_251"
+   ],
+   "note": "CKV_AWS_67/251 evaluate existing trails; a plan with no trail is not flagged",
+   "authored": {
+    "units": 22,
+    "agree": 19,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.0
+   }
+  },
+  {
+   "rule": "POL-006",
+   "checkov_ids": [
+    "CKV_AWS_21"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 23,
+    "agree": 23,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   }
+  },
+  {
+   "rule": "POL-007",
+   "checkov_ids": [
+    "CKV_AWS_18"
+   ],
+   "note": "CKV_AWS_18 passes buckets whose plan holds an empty inline logging block",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 23,
+    "agree": 18,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.22818791946308745
+   }
+  },
+  {
+   "rule": "POL-008",
+   "checkov_ids": [
+    "CKV_AWS_24",
+    "CKV_AWS_25"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 6,
+    "agree": 6,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   }
+  },
+  {
+   "rule": "POL-009",
+   "checkov_ids": [
+    "CKV_AWS_277"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 6,
+    "agree": 6,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": null
+   }
+  },
+  {
+   "rule": "POL-011",
+   "checkov_ids": [
+    "CKV_AWS_286"
+   ],
+   "note": "CKV_AWS_286 misses a lone iam:PassRole on *, and flags a policy granting lambda:*/ec2:* on *",
+   "authored": {
+    "units": 22,
+    "agree": 21,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.7755102040816328
+   },
+   "real": {
+    "units": 7,
+    "agree": 6,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.6956521739130433
+   }
+  },
+  {
+   "rule": "POL-012",
+   "checkov_ids": [
+    "CKV_AWS_3"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 1,
+    "agree": 1,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": null
+   }
+  },
+  {
+   "rule": "POL-013",
+   "checkov_ids": [
+    "CKV_AWS_16"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   },
+   "real": {
+    "units": 2,
+    "agree": 2,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": null
+   }
+  },
+  {
+   "rule": "POL-014",
+   "checkov_ids": [
+    "CKV_AWS_36"
+   ],
+   "note": "",
+   "authored": {
+    "units": 22,
+    "agree": 22,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 1.0
+   }
+  },
+  {
+   "rule": "POL-015",
+   "checkov_ids": [
+    "CKV_AWS_379"
+   ],
+   "note": "no Checkov check evaluates a TLS-deny bucket policy on aws_s3_bucket (CKV_AWS_379 targets bucket ACLs)",
+   "authored": {
+    "units": 22,
+    "agree": 19,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.0
+   },
+   "real": {
+    "units": 22,
+    "agree": 0,
+    "tcac_indeterminate_excluded": 0,
+    "kappa": 0.0
+   }
+  }
+ ],
+ "totals": {
+  "authored": {
+   "units": 286,
+   "agree": 276,
+   "tcac_indeterminate_excluded": 0
+  },
+  "real": {
+   "units": 139,
+   "agree": 90,
+   "tcac_indeterminate_excluded": 4
+  }
+ }
+}

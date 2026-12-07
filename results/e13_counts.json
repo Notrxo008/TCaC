@@ -1,0 +1,44 @@
+{
+  "c1_scenarios": 22,
+  "c1_rules": 15,
+  "c1_decisions": 330,
+  "c1_findings": 437,
+  "c1_findings_by_verdict": {
+    "PASSED": 373,
+    "NOT_APPLICABLE": 22,
+    "FAILED": 42
+  },
+  "c1_findings_by_scope": {
+    "resource-scoped": 374,
+    "plan-scoped": 44,
+    "no applicable resource": 19
+  },
+  "c1_findings_per_rule": {
+    "POL-001": 22,
+    "POL-002": 22,
+    "POL-003": 129,
+    "POL-004": 22,
+    "POL-005": 22,
+    "POL-006": 22,
+    "POL-007": 22,
+    "POL-008": 22,
+    "POL-009": 22,
+    "POL-010": 22,
+    "POL-011": 22,
+    "POL-012": 22,
+    "POL-013": 22,
+    "POL-014": 22,
+    "POL-015": 22
+  },
+  "c3_units_by_batch_and_label": {
+    "A-development": {
+      "FAILED": 79,
+      "PASSED": 34,
+      "INDET": 1
+    },
+    "B-heldout": {
+      "FAILED": 28,
+      "PASSED": 3
+    }
+  }
+}

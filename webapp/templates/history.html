@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Scan History{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Scan History</h1>
+  <p class="lead">
+    Every scan is persisted as an immutable JSON audit record. Click any entry
+    to inspect findings, traceability, and download evidence.
+  </p>
+</section>
+
+<section class="card">
+  <div class="card-body">
+    {% if history %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Scan ID</th>
+            <th>Timestamp</th>
+            <th>Result</th>
+            <th>Pass</th>
+            <th>Fail</th>
+            <th>Total</th>
+            <th>Source</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+            <tr>
+              <td><a class="mono" href="{{ url_for('result_view', scan_id=h.scan_id) }}">{{ h.scan_id }}</a></td>
+              <td class="muted">{{ h.timestamp }}</td>
+              <td><span class="pill pill-{{ h.overall_result|lower }}">{{ h.overall_result }}</span></td>
+              <td>{{ h.summary.passed }}</td>
+              <td>{{ h.summary.failed }}</td>
+              <td>{{ h.summary.total_checks }}</td>
+              <td class="muted small">{{ h.source }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('history_delete', scan_id=h.scan_id) }}"
+                      onsubmit="return confirm('Delete scan {{ h.scan_id }}?');" class="inline-form">
+                  <button type="submit" class="btn-link danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No scans yet. <a href="{{ url_for('scan_view') }}">Run your first one →</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

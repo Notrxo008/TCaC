@@ -1,0 +1,983 @@
+{
+  "engine": "v2",
+  "formats": {
+    "flat": {
+      "scenarios": 22,
+      "decisions": 330,
+      "exact_match_scenarios": 22,
+      "confusion": {
+        "tp": 42,
+        "fp": 0,
+        "fn": 0,
+        "tn": 288,
+        "n": 330,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 42,
+        "negatives": 288,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9162,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9162,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.9868,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.12727272727272726,
+          "recall": 1.0,
+          "f1": 0.22580645161290322,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "by_class": {
+        "compliant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 15,
+          "n": 15,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "negatives": 15,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": null,
+          "specificity_ci95": [
+            0.7961,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "balanced_accuracy": null
+          },
+          "scenarios": 1
+        },
+        "catastrophic": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "n": 15,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 14,
+          "negatives": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.7847,
+            1.0
+          ],
+          "recall_ci95": [
+            0.7847,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.2065,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 1
+        },
+        "single": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 222,
+          "n": 240,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 18,
+          "negatives": 222,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.8241,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8241,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.983,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.075,
+            "recall": 1.0,
+            "f1": 0.13953488372093023,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 16
+        },
+        "multi": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 50,
+          "n": 60,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 10,
+          "negatives": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.7225,
+            1.0
+          ],
+          "recall_ci95": [
+            0.7225,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.9286,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 4
+        }
+      },
+      "rows": [
+        {
+          "file": "00_baseline_compliant.json",
+          "class": "compliant",
+          "expected": [],
+          "actual": [],
+          "exact_match": true,
+          "overall": "PASSED"
+        },
+        {
+          "file": "01_baseline_all_broken.json",
+          "class": "catastrophic",
+          "expected": [
+            "POL-001",
+            "POL-002",
+            "POL-003",
+            "POL-004",
+            "POL-005",
+            "POL-006",
+            "POL-007",
+            "POL-008",
+            "POL-009",
+            "POL-010",
+            "POL-011",
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "actual": [
+            "POL-001",
+            "POL-002",
+            "POL-003",
+            "POL-004",
+            "POL-005",
+            "POL-006",
+            "POL-007",
+            "POL-008",
+            "POL-009",
+            "POL-010",
+            "POL-011",
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "02_pol001_s3_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-001"
+          ],
+          "actual": [
+            "POL-001"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "03_pol002_s3_public_acl.json",
+          "class": "single",
+          "expected": [
+            "POL-002"
+          ],
+          "actual": [
+            "POL-002"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "04_pol003_missing_tags.json",
+          "class": "single",
+          "expected": [
+            "POL-003"
+          ],
+          "actual": [
+            "POL-003"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "05_pol004_wildcard_admin.json",
+          "class": "single",
+          "expected": [
+            "POL-004",
+            "POL-011"
+          ],
+          "actual": [
+            "POL-004",
+            "POL-011"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "06_pol005_no_cloudtrail.json",
+          "class": "single",
+          "expected": [
+            "POL-005"
+          ],
+          "actual": [
+            "POL-005"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "07_pol006_no_versioning.json",
+          "class": "single",
+          "expected": [
+            "POL-006"
+          ],
+          "actual": [
+            "POL-006"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "08_pol007_no_access_logging.json",
+          "class": "single",
+          "expected": [
+            "POL-007"
+          ],
+          "actual": [
+            "POL-007"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "09_pol008_ssh_open_world.json",
+          "class": "single",
+          "expected": [
+            "POL-008"
+          ],
+          "actual": [
+            "POL-008"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "10_pol008_rdp_open_world.json",
+          "class": "single",
+          "expected": [
+            "POL-008"
+          ],
+          "actual": [
+            "POL-008"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "11_pol009_wide_open_ingress.json",
+          "class": "single",
+          "expected": [
+            "POL-008",
+            "POL-009"
+          ],
+          "actual": [
+            "POL-008",
+            "POL-009"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "12_pol010_static_access_key.json",
+          "class": "single",
+          "expected": [
+            "POL-010"
+          ],
+          "actual": [
+            "POL-010"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "13_pol011_priv_escalation.json",
+          "class": "single",
+          "expected": [
+            "POL-011"
+          ],
+          "actual": [
+            "POL-011"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "14_pol012_ebs_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-012"
+          ],
+          "actual": [
+            "POL-012"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "15_pol013_rds_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-013"
+          ],
+          "actual": [
+            "POL-013"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "16_pol014_no_log_validation.json",
+          "class": "single",
+          "expected": [
+            "POL-014"
+          ],
+          "actual": [
+            "POL-014"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "17_pol015_no_tls_policy.json",
+          "class": "single",
+          "expected": [
+            "POL-015"
+          ],
+          "actual": [
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "18_combo_public_unencrypted_bucket.json",
+          "class": "multi",
+          "expected": [
+            "POL-001",
+            "POL-002",
+            "POL-003"
+          ],
+          "actual": [
+            "POL-001",
+            "POL-002",
+            "POL-003"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "19_combo_network_exposure.json",
+          "class": "multi",
+          "expected": [
+            "POL-008",
+            "POL-009"
+          ],
+          "actual": [
+            "POL-008",
+            "POL-009"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "20_combo_audit_gaps.json",
+          "class": "multi",
+          "expected": [
+            "POL-005",
+            "POL-010"
+          ],
+          "actual": [
+            "POL-005",
+            "POL-010"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "21_combo_data_protection_gaps.json",
+          "class": "multi",
+          "expected": [
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "actual": [
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        }
+      ]
+    },
+    "canonical": {
+      "scenarios": 22,
+      "decisions": 330,
+      "exact_match_scenarios": 22,
+      "confusion": {
+        "tp": 42,
+        "fp": 0,
+        "fn": 0,
+        "tn": 288,
+        "n": 330,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 42,
+        "negatives": 288,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9162,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9162,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.9868,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.12727272727272726,
+          "recall": 1.0,
+          "f1": 0.22580645161290322,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "by_class": {
+        "compliant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 15,
+          "n": 15,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "negatives": 15,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": null,
+          "specificity_ci95": [
+            0.7961,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "balanced_accuracy": null
+          },
+          "scenarios": 1
+        },
+        "catastrophic": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "n": 15,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 14,
+          "negatives": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.7847,
+            1.0
+          ],
+          "recall_ci95": [
+            0.7847,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.2065,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 1
+        },
+        "single": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 222,
+          "n": 240,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 18,
+          "negatives": 222,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.8241,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8241,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.983,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.075,
+            "recall": 1.0,
+            "f1": 0.13953488372093023,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 16
+        },
+        "multi": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 50,
+          "n": 60,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 10,
+          "negatives": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.7225,
+            1.0
+          ],
+          "recall_ci95": [
+            0.7225,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.9286,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "balanced_accuracy": 0.5
+          },
+          "scenarios": 4
+        }
+      },
+      "rows": [
+        {
+          "file": "00_baseline_compliant.json",
+          "class": "compliant",
+          "expected": [],
+          "actual": [],
+          "exact_match": true,
+          "overall": "PASSED"
+        },
+        {
+          "file": "01_baseline_all_broken.json",
+          "class": "catastrophic",
+          "expected": [
+            "POL-001",
+            "POL-002",
+            "POL-003",
+            "POL-004",
+            "POL-005",
+            "POL-006",
+            "POL-007",
+            "POL-008",
+            "POL-009",
+            "POL-010",
+            "POL-011",
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "actual": [
+            "POL-001",
+            "POL-002",
+            "POL-003",
+            "POL-004",
+            "POL-005",
+            "POL-006",
+            "POL-007",
+            "POL-008",
+            "POL-009",
+            "POL-010",
+            "POL-011",
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "02_pol001_s3_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-001"
+          ],
+          "actual": [
+            "POL-001"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "03_pol002_s3_public_acl.json",
+          "class": "single",
+          "expected": [
+            "POL-002"
+          ],
+          "actual": [
+            "POL-002"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "04_pol003_missing_tags.json",
+          "class": "single",
+          "expected": [
+            "POL-003"
+          ],
+          "actual": [
+            "POL-003"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "05_pol004_wildcard_admin.json",
+          "class": "single",
+          "expected": [
+            "POL-004",
+            "POL-011"
+          ],
+          "actual": [
+            "POL-004",
+            "POL-011"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "06_pol005_no_cloudtrail.json",
+          "class": "single",
+          "expected": [
+            "POL-005"
+          ],
+          "actual": [
+            "POL-005"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "07_pol006_no_versioning.json",
+          "class": "single",
+          "expected": [
+            "POL-006"
+          ],
+          "actual": [
+            "POL-006"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "08_pol007_no_access_logging.json",
+          "class": "single",
+          "expected": [
+            "POL-007"
+          ],
+          "actual": [
+            "POL-007"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "09_pol008_ssh_open_world.json",
+          "class": "single",
+          "expected": [
+            "POL-008"
+          ],
+          "actual": [
+            "POL-008"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "10_pol008_rdp_open_world.json",
+          "class": "single",
+          "expected": [
+            "POL-008"
+          ],
+          "actual": [
+            "POL-008"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "11_pol009_wide_open_ingress.json",
+          "class": "single",
+          "expected": [
+            "POL-008",
+            "POL-009"
+          ],
+          "actual": [
+            "POL-008",
+            "POL-009"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "12_pol010_static_access_key.json",
+          "class": "single",
+          "expected": [
+            "POL-010"
+          ],
+          "actual": [
+            "POL-010"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "13_pol011_priv_escalation.json",
+          "class": "single",
+          "expected": [
+            "POL-011"
+          ],
+          "actual": [
+            "POL-011"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "14_pol012_ebs_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-012"
+          ],
+          "actual": [
+            "POL-012"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "15_pol013_rds_unencrypted.json",
+          "class": "single",
+          "expected": [
+            "POL-013"
+          ],
+          "actual": [
+            "POL-013"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "16_pol014_no_log_validation.json",
+          "class": "single",
+          "expected": [
+            "POL-014"
+          ],
+          "actual": [
+            "POL-014"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "17_pol015_no_tls_policy.json",
+          "class": "single",
+          "expected": [
+            "POL-015"
+          ],
+          "actual": [
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "18_combo_public_unencrypted_bucket.json",
+          "class": "multi",
+          "expected": [
+            "POL-001",
+            "POL-002",
+            "POL-003"
+          ],
+          "actual": [
+            "POL-001",
+            "POL-002",
+            "POL-003"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "19_combo_network_exposure.json",
+          "class": "multi",
+          "expected": [
+            "POL-008",
+            "POL-009"
+          ],
+          "actual": [
+            "POL-008",
+            "POL-009"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "20_combo_audit_gaps.json",
+          "class": "multi",
+          "expected": [
+            "POL-005",
+            "POL-010"
+          ],
+          "actual": [
+            "POL-005",
+            "POL-010"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        },
+        {
+          "file": "21_combo_data_protection_gaps.json",
+          "class": "multi",
+          "expected": [
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "actual": [
+            "POL-012",
+            "POL-013",
+            "POL-015"
+          ],
+          "exact_match": true,
+          "overall": "FAILED"
+        }
+      ]
+    }
+  }
+}

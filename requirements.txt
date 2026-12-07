@@ -1,0 +1,4 @@
+PyYAML>=6.0
+pytest>=7.0.0
+Flask>=3.0.0
+cryptography>=41.0     # optional: Ed25519 report signing

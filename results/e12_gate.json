@@ -1,0 +1,156 @@
+{
+  "constructed_example": {
+    "overall_result": "INDETERMINATE",
+    "summary": {
+      "total_checks": 20,
+      "passed": 18,
+      "failed": 0,
+      "indeterminate": 1,
+      "not_applicable": 1
+    },
+    "exit_review_mode": 2
+  },
+  "plans": 15,
+  "plans_with_labelled_violation": 14,
+  "blocked_forced": 15,
+  "exit1_review": 15,
+  "exit2_review": 0,
+  "decision_changed": [],
+  "rows": [
+    {
+      "file": "modules_edges_tfplan__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 11
+    },
+    {
+      "file": "plan__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 46
+    },
+    {
+      "file": "plan_and_tf_combine_graph__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 2,
+      "failed_findings": 11
+    },
+    {
+      "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 2,
+      "failed_findings": 11
+    },
+    {
+      "file": "plan_change_keys__tfplan.json",
+      "labelled_has_violation": false,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 1
+    },
+    {
+      "file": "plan_encodings__tfplan_mac_utf8.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 7
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf16.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 7
+    },
+    {
+      "file": "plan_encodings__tfplan_win_utf8.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 7
+    },
+    {
+      "file": "plan_module_with_connected_resources__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 6
+    },
+    {
+      "file": "plan_nested_child_modules_with_connections__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 22
+    },
+    {
+      "file": "plan_tags__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 3
+    },
+    {
+      "file": "plan_with_iam_data_block__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 1,
+      "failed_findings": 6
+    },
+    {
+      "file": "plan_with_iam_policies__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 6
+    },
+    {
+      "file": "plan_with_resource_reference__tfplan_graph.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 5
+    },
+    {
+      "file": "plan_with_utf_16_encoding__tfplan.json",
+      "labelled_has_violation": true,
+      "overall_result": "FAILED",
+      "exit_review_mode": 1,
+      "exit_forced_decision": 1,
+      "indeterminate_findings": 0,
+      "failed_findings": 9
+    }
+  ]
+}

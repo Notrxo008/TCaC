@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Coverage Matrix{% endblock %}
+
+{% block content %}
+<section class="page-head result-head">
+  <div>
+    <h1>Coverage Matrix</h1>
+    <p class="lead">
+      Every scenario × every policy. Use this view to prove that each
+      Policy-as-Code rule fires exactly where expected — and only there.
+    </p>
+  </div>
+  <form method="POST" action="{{ url_for('matrix_run') }}">
+    <button type="submit" class="btn btn-primary">↻ Re-run matrix</button>
+  </form>
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Scenarios</div>
+    <div class="stat-value">{{ stats.total }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Matched expectations</div>
+    <div class="stat-value">{{ stats.matched }} / {{ stats.total }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Active policies</div>
+    <div class="stat-value">{{ policy_ids|length }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Overall</div>
+    <div class="stat-value {% if stats.matched == stats.total %}result-passed{% else %}result-failed{% endif %}">
+      {{ 'GREEN' if stats.matched == stats.total else 'DRIFT' }}
+    </div>
+  </div>
+</section>
+
+{% if not rows %}
+  <div class="card"><div class="card-body">
+    <p class="muted">No matrix data yet. Click <em>Re-run matrix</em> or run
+      <code>python scripts/run_matrix.py</code>.</p>
+  </div></div>
+{% else %}
+
+<section class="card">
+  <div class="card-head"><h2>Per-scenario summary</h2></div>
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Overall</th>
+          <th>Expected failures</th>
+          <th>Actual failures</th>
+          <th>Match</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>
+              <div class="mono">{{ r.file }}</div>
+              <div class="muted small">{{ r.name }}</div>
+            </td>
+            <td><span class="pill pill-{{ r.overall_result|lower }}">{{ r.overall_result }}</span></td>
+            <td>
+              {% for p in r.expected_failed_policies %}
+                <span class="pill pill-policy mono">{{ p }}</span>
+              {% else %}<span class="muted small">—</span>{% endfor %}
+            </td>
+            <td>
+              {% for p in r.actual_failed_policies %}
+                <span class="pill pill-failed mono">{{ p }}</span>
+              {% else %}<span class="muted small">—</span>{% endfor %}
+            </td>
+            <td>
+              {% if r.match %}
+                <span class="ok">✓</span>
+              {% else %}
+                <span class="bad">✗</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Policy × Scenario heatmap</h2></div>
+  <div class="card-body matrix-wrap">
+    <table class="table matrix">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          {% for pid in policy_ids %}
+            <th class="mono small">{{ pid }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td class="mono small">{{ r.file }}</td>
+            {% for pid in policy_ids %}
+              {% set v = r.per_policy.get(pid, '-') %}
+              <td class="cell {% if v == 'FAILED' %}cell-fail{% elif v == 'PASSED' %}cell-pass{% else %}cell-na{% endif %}">
+                {% if v == 'FAILED' %}×{% elif v == 'PASSED' %}✓{% else %}·{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

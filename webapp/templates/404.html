@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>404 — Not found</h1>
+  <p class="lead">No such scan or page. <a href="{{ url_for('index') }}">Back to dashboard</a>.</p>
+</section>
+{% endblock %}

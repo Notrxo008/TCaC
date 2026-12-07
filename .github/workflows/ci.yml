@@ -1,0 +1,83 @@
+name: Compliance-as-Code CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    name: Engine + scenario tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Regenerate scenario plans (idempotent)
+        run: python examples/scenarios/_generate.py
+
+      - name: Run pytest (engine, per-rule unit tests, 22 scenarios)
+        run: python -m pytest -v
+
+      - name: Run coverage matrix
+        run: python scripts/run_matrix.py
+
+      - name: Rebuild edge-case suite and real-plan labels (deterministic)
+        run: |
+          python experiments/build_edge_cases.py
+          python experiments/build_external_labels.py
+
+      - name: Detection, traceability and evidence experiments (E1-E5, no Checkov)
+        run: python scripts/run_experiments.py --only E1,E2,E3,E4,E5 --no-checkov
+
+      - name: Verify SHA-256 of third-party plan fixtures
+        run: cd examples/external_plans && sha256sum -c SHA256SUMS
+
+      - name: Scan compliant baseline (must exit 0)
+        run: |
+          python main.py scan \
+            --input examples/scenarios/00_baseline_compliant.json \
+            --requirements config/requirements.yaml \
+            --output evidence/ci_compliant.json
+
+      - name: Scan fully-broken baseline (must exit non-zero)
+        run: |
+          set +e
+          python main.py scan \
+            --input examples/scenarios/01_baseline_all_broken.json \
+            --requirements config/requirements.yaml \
+            --output evidence/ci_broken.json
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "FAIL: scan should have exited non-zero on a fully-broken plan."
+            exit 1
+          fi
+          echo "OK: scan correctly failed with code $rc."
+
+      - name: Upload audit evidence artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-evidence-py${{ matrix.python-version }}
+          path: |
+            evidence/matrix/
+            evidence/ci_compliant.json
+            evidence/ci_broken.json
+            results/

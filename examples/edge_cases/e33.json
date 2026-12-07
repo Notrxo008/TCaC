@@ -1,0 +1,59 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "values": {
+            "bucket": "edge-bucket"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.v",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "v",
+          "values": {
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket_versioning.v",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "v",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.b.id",
+                "aws_s3_bucket.b"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

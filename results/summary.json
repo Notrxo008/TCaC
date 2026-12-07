@@ -1,0 +1,3489 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "checkov": "3.3.19",
+    "pyyaml": "6.0.3"
+  },
+  "generated_utc": "2026-12-06T03:46:23Z",
+  "E10": {
+    "ablation": {
+      "description": "E10 \u2014 Ablation study.\n\nEach variant disables exactly one TCaC mechanism (by patching the engine at run\ntime; the source files are not modified) and re-runs the same measurements:\n\n  * detection   : F1 on the real third-party plans (C3, all units and held-out\n                  batch B) and correct verdicts on the 72 edge cases (C2);\n  * traceability: link completeness of the requirement catalogue (8 checks x 15\n                  requirements, as in E4);\n  * evidence    : fraction of findings on the authored corpus (C1) whose record\n                  is complete, i.e. carries the 11 traceability fields, typed and\n                  strength-graded sources, and a report bound to its inputs by\n                  verifiable SHA-256 digests (13 items); plus whether a one-bit\n                  tampering of a stored report is detected.\n\n    python experiments/ablation.py   ->  results/e10_ablation.json\n",
+      "variants": [
+        {
+          "key": "full",
+          "label": "Full TCaC",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 71,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 23,
+          "c2_abstained": 1,
+          "c2_wrong": 0,
+          "c3_all": {
+            "tp": 107,
+            "fp": 0,
+            "fn": 0,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_refs",
+          "label": "\u2212 reference resolution",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 63,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 21,
+          "c2_abstained": 9,
+          "c2_wrong": 0,
+          "c3_all": {
+            "tp": 106,
+            "fp": 0,
+            "fn": 0,
+            "tn": 27,
+            "n": 133,
+            "abstained": 11,
+            "coverage": 0.9236111111111112,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 10,
+            "fn": 0,
+            "tn": 27,
+            "precision": 0.9145299145299145,
+            "recall": 1.0,
+            "f1": 0.9553571428571429
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "n": 28,
+            "abstained": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_module_inputs",
+          "label": "\u2212 module-input resolution",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 70,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 22,
+          "c2_abstained": 2,
+          "c2_wrong": 0,
+          "c3_all": {
+            "tp": 107,
+            "fp": 0,
+            "fn": 0,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_coverage",
+          "label": "\u2212 extended resource coverage",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 58,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 19,
+          "c2_abstained": 1,
+          "c2_wrong": 13,
+          "c3_all": {
+            "tp": 102,
+            "fp": 0,
+            "fn": 5,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 0.9532710280373832,
+            "f1": 0.9760765550239235,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.9766355140186915
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 102,
+            "fp": 4,
+            "fn": 5,
+            "tn": 33,
+            "precision": 0.9622641509433962,
+            "recall": 0.9532710280373832,
+            "f1": 0.9577464788732395
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_wildcards",
+          "label": "\u2212 wildcard / all-protocol semantics",
+          "c1_canonical": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 1,
+            "tn": 288,
+            "f1": 0.9879518072289156
+          },
+          "c2_correct": 65,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 21,
+          "c2_abstained": 1,
+          "c2_wrong": 6,
+          "c3_all": {
+            "tp": 103,
+            "fp": 0,
+            "fn": 4,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 0.9626168224299065,
+            "f1": 0.9809523809523809,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.9813084112149533
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 103,
+            "fp": 4,
+            "fn": 4,
+            "tn": 33,
+            "precision": 0.9626168224299065,
+            "recall": 0.9626168224299065,
+            "f1": 0.9626168224299065
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_loader",
+          "label": "\u2212 robust plan loader (UTF-8 only)",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 69,
+          "c2_cases": 72,
+          "c2_crashes": 2,
+          "c2_heldout_correct": 23,
+          "c2_abstained": 1,
+          "c2_wrong": 2,
+          "c3_all": {
+            "tp": 95,
+            "fp": 0,
+            "fn": 12,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 0.8878504672897196,
+            "f1": 0.9405940594059405,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.9439252336448598
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 95,
+            "fp": 4,
+            "fn": 12,
+            "tn": 33,
+            "precision": 0.9595959595959596,
+            "recall": 0.8878504672897196,
+            "f1": 0.9223300970873787
+          },
+          "c3_heldout": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 5,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 0.8214285714285714,
+            "f1": 0.9019607843137255
+          },
+          "c3_crash_units": 12,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_grading",
+          "label": "\u2212 graded mapping strength",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 71,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 23,
+          "c2_abstained": 1,
+          "c2_wrong": 0,
+          "c3_all": {
+            "tp": 107,
+            "fp": 0,
+            "fn": 0,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 104,
+          "link_total": 120,
+          "evidence_complete": 0,
+          "evidence_total": 437,
+          "tamper_detected": true
+        },
+        {
+          "key": "no_binding",
+          "label": "\u2212 evidence binding (no digests)",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 71,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 23,
+          "c2_abstained": 1,
+          "c2_wrong": 0,
+          "c3_all": {
+            "tp": 107,
+            "fp": 0,
+            "fn": 0,
+            "tn": 33,
+            "n": 140,
+            "abstained": 4,
+            "coverage": 0.9722222222222222,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 0,
+          "evidence_total": 437,
+          "tamper_detected": false
+        },
+        {
+          "key": "no_indeterminate",
+          "label": "\u2212 INDETERMINATE verdict (undecidable -> FAILED)",
+          "c1_canonical": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "f1": 1.0
+          },
+          "c2_correct": 71,
+          "c2_cases": 72,
+          "c2_crashes": 0,
+          "c2_heldout_correct": 23,
+          "c2_abstained": 0,
+          "c2_wrong": 1,
+          "c3_all": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "n": 144,
+            "abstained": 0,
+            "coverage": 1.0,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891,
+            "specificity": 0.8918918918918919,
+            "balanced_accuracy": 0.9459459459459459
+          },
+          "c3_all_indet_as_fail": {
+            "tp": 107,
+            "fp": 4,
+            "fn": 0,
+            "tn": 33,
+            "precision": 0.963963963963964,
+            "recall": 1.0,
+            "f1": 0.9816513761467891
+          },
+          "c3_heldout": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "c3_crash_units": 0,
+          "link_passed": 119,
+          "link_total": 120,
+          "evidence_complete": 437,
+          "evidence_total": 437,
+          "tamper_detected": true
+        }
+      ]
+    }
+  },
+  "E11": {
+    "catalogue_scaling": {
+      "note": "Synthetic catalogue growth: requirement copies mapped N:1 onto the same 15 rules. Rules are code; adding rules is not measured here."
+    }
+  },
+  "E12": {
+    "gate": {
+      "constructed_example": {
+        "overall_result": "INDETERMINATE",
+        "summary": {
+          "total_checks": 20,
+          "passed": 18,
+          "failed": 0,
+          "indeterminate": 1,
+          "not_applicable": 1
+        },
+        "exit_review_mode": 2
+      },
+      "plans": 15,
+      "plans_with_labelled_violation": 14,
+      "blocked_forced": 15,
+      "exit1_review": 15,
+      "exit2_review": 0,
+      "decision_changed": []
+    }
+  },
+  "E13": {
+    "counts": {
+      "c1_scenarios": 22,
+      "c1_rules": 15,
+      "c1_decisions": 330,
+      "c1_findings": 437,
+      "c1_findings_by_verdict": {
+        "PASSED": 373,
+        "NOT_APPLICABLE": 22,
+        "FAILED": 42
+      },
+      "c1_findings_by_scope": {
+        "resource-scoped": 374,
+        "plan-scoped": 44,
+        "no applicable resource": 19
+      },
+      "c1_findings_per_rule": {
+        "POL-001": 22,
+        "POL-002": 22,
+        "POL-003": 129,
+        "POL-004": 22,
+        "POL-005": 22,
+        "POL-006": 22,
+        "POL-007": 22,
+        "POL-008": 22,
+        "POL-009": 22,
+        "POL-010": 22,
+        "POL-011": 22,
+        "POL-012": 22,
+        "POL-013": 22,
+        "POL-014": 22,
+        "POL-015": 22
+      },
+      "c3_units_by_batch_and_label": {
+        "A-development": {
+          "FAILED": 79,
+          "PASSED": 34,
+          "INDET": 1
+        },
+        "B-heldout": {
+          "FAILED": 28,
+          "PASSED": 3
+        }
+      }
+    }
+  },
+  "E1": {
+    "v2": {
+      "engine": "v2",
+      "formats": {
+        "flat": {
+          "scenarios": 22,
+          "decisions": 330,
+          "exact_match_scenarios": 22,
+          "confusion": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "n": 330,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 42,
+            "negatives": 288,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.9162,
+              1.0
+            ],
+            "recall_ci95": [
+              0.9162,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.9868,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.12727272727272726,
+              "recall": 1.0,
+              "f1": 0.22580645161290322,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "by_class": {
+            "compliant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 15,
+              "n": 15,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 0,
+              "negatives": 15,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": null,
+              "mcc": null,
+              "precision_ci95": null,
+              "recall_ci95": null,
+              "specificity_ci95": [
+                0.7961,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.0,
+                "recall": null,
+                "f1": null,
+                "balanced_accuracy": null
+              },
+              "scenarios": 1
+            },
+            "catastrophic": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "n": 15,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 14,
+              "negatives": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.7847,
+                1.0
+              ],
+              "recall_ci95": [
+                0.7847,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.2065,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.9333333333333333,
+                "recall": 1.0,
+                "f1": 0.9655172413793104,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 1
+            },
+            "single": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "tn": 222,
+              "n": 240,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 18,
+              "negatives": 222,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.8241,
+                1.0
+              ],
+              "recall_ci95": [
+                0.8241,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.983,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.075,
+                "recall": 1.0,
+                "f1": 0.13953488372093023,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 16
+            },
+            "multi": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "tn": 50,
+              "n": 60,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 10,
+              "negatives": 50,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.7225,
+                1.0
+              ],
+              "recall_ci95": [
+                0.7225,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.9286,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.16666666666666666,
+                "recall": 1.0,
+                "f1": 0.2857142857142857,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 4
+            }
+          }
+        },
+        "canonical": {
+          "scenarios": 22,
+          "decisions": 330,
+          "exact_match_scenarios": 22,
+          "confusion": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0,
+            "tn": 288,
+            "n": 330,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 42,
+            "negatives": 288,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.9162,
+              1.0
+            ],
+            "recall_ci95": [
+              0.9162,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.9868,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.12727272727272726,
+              "recall": 1.0,
+              "f1": 0.22580645161290322,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "by_class": {
+            "compliant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 15,
+              "n": 15,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 0,
+              "negatives": 15,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": null,
+              "mcc": null,
+              "precision_ci95": null,
+              "recall_ci95": null,
+              "specificity_ci95": [
+                0.7961,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.0,
+                "recall": null,
+                "f1": null,
+                "balanced_accuracy": null
+              },
+              "scenarios": 1
+            },
+            "catastrophic": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "n": 15,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 14,
+              "negatives": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.7847,
+                1.0
+              ],
+              "recall_ci95": [
+                0.7847,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.2065,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.9333333333333333,
+                "recall": 1.0,
+                "f1": 0.9655172413793104,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 1
+            },
+            "single": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "tn": 222,
+              "n": 240,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 18,
+              "negatives": 222,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.8241,
+                1.0
+              ],
+              "recall_ci95": [
+                0.8241,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.983,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.075,
+                "recall": 1.0,
+                "f1": 0.13953488372093023,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 16
+            },
+            "multi": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "tn": 50,
+              "n": 60,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 10,
+              "negatives": 50,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.7225,
+                1.0
+              ],
+              "recall_ci95": [
+                0.7225,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.9286,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.16666666666666666,
+                "recall": 1.0,
+                "f1": 0.2857142857142857,
+                "balanced_accuracy": 0.5
+              },
+              "scenarios": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "E2": {
+    "v2": {
+      "engine": "v2",
+      "cases": 72,
+      "by_batch": {
+        "A-development": {
+          "cases": 48,
+          "correct": 48,
+          "abstained": 0,
+          "wrong_ids": [],
+          "crashes": 0,
+          "confusion": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "n": 48,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 32,
+            "negatives": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.8928,
+              1.0
+            ],
+            "recall_ci95": [
+              0.8928,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.8064,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "wrong": []
+        },
+        "B-heldout": {
+          "cases": 24,
+          "correct": 23,
+          "abstained": 1,
+          "wrong_ids": [],
+          "crashes": 0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 11,
+            "n": 23,
+            "abstained": 1,
+            "coverage": 0.9583333333333334,
+            "positives": 12,
+            "negatives": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.7575,
+              1.0
+            ],
+            "recall_ci95": [
+              0.7575,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.7412,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.5217391304347826,
+              "recall": 1.0,
+              "f1": 0.6857142857142857,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "wrong": [
+            "h24"
+          ]
+        }
+      },
+      "by_category": {
+        "Network ports, IPv6 and protocols": {
+          "cases": 11,
+          "correct": 11,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 6
+        },
+        "Standalone and provider-v4/v5 resources": {
+          "cases": 14,
+          "correct": 14,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 12
+        },
+        "IAM document forms and wildcards": {
+          "cases": 15,
+          "correct": 15,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 11
+        },
+        "Inline IAM policies": {
+          "cases": 4,
+          "correct": 4,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 4
+        },
+        "Unknown-at-plan references and modules": {
+          "cases": 9,
+          "correct": 8,
+          "abstained": 1,
+          "wrong": 0,
+          "failed_expected": 1
+        },
+        "Policy-document semantics (TLS deny)": {
+          "cases": 5,
+          "correct": 5,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 1
+        },
+        "Defaults and omitted attributes": {
+          "cases": 12,
+          "correct": 12,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 7
+        },
+        "File encodings": {
+          "cases": 2,
+          "correct": 2,
+          "abstained": 0,
+          "wrong": 0,
+          "failed_expected": 2
+        }
+      },
+      "abstained": 1,
+      "wrong": 0,
+      "correct": 71,
+      "crashes": 0,
+      "missing": 1,
+      "confusion": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "n": 71,
+        "abstained": 1,
+        "coverage": 0.9861111111111112,
+        "positives": 44,
+        "negatives": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9197,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9197,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.8754,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.6197183098591549,
+          "recall": 1.0,
+          "f1": 0.7652173913043478,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "by_policy": {
+        "POL-001": {
+          "correct": 4,
+          "cases": 4
+        },
+        "POL-002": {
+          "correct": 7,
+          "cases": 8
+        },
+        "POL-004": {
+          "correct": 9,
+          "cases": 9
+        },
+        "POL-005": {
+          "correct": 3,
+          "cases": 3
+        },
+        "POL-006": {
+          "correct": 3,
+          "cases": 3
+        },
+        "POL-007": {
+          "correct": 2,
+          "cases": 2
+        },
+        "POL-008": {
+          "correct": 10,
+          "cases": 10
+        },
+        "POL-009": {
+          "correct": 6,
+          "cases": 6
+        },
+        "POL-010": {
+          "correct": 1,
+          "cases": 1
+        },
+        "POL-011": {
+          "correct": 10,
+          "cases": 10
+        },
+        "POL-012": {
+          "correct": 6,
+          "cases": 6
+        },
+        "POL-013": {
+          "correct": 2,
+          "cases": 2
+        },
+        "POL-014": {
+          "correct": 2,
+          "cases": 2
+        },
+        "POL-015": {
+          "correct": 6,
+          "cases": 6
+        }
+      }
+    }
+  },
+  "E3": {
+    "v2": {
+      "engine": "v2",
+      "files": 15,
+      "by_batch": {
+        "A-development": {
+          "files": 9,
+          "units": 114,
+          "indeterminate": 1,
+          "confusion": {
+            "tp": 79,
+            "fp": 0,
+            "fn": 0,
+            "tn": 30,
+            "n": 109,
+            "abstained": 4,
+            "coverage": 0.9646017699115044,
+            "positives": 79,
+            "negatives": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.9536,
+              1.0
+            ],
+            "recall_ci95": [
+              0.9536,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.8865,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.7247706422018348,
+              "recall": 1.0,
+              "f1": 0.8404255319148937,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "confusion_indet_as_fail": {
+            "tp": 79,
+            "fp": 4,
+            "fn": 0,
+            "tn": 30,
+            "n": 113,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 79,
+            "negatives": 34,
+            "precision": 0.9518072289156626,
+            "recall": 1.0,
+            "f1": 0.9753086419753086,
+            "accuracy": 0.9646017699115044,
+            "specificity": 0.8823529411764706,
+            "balanced_accuracy": 0.9411764705882353,
+            "mcc": 0.916422341427118,
+            "precision_ci95": [
+              0.8825,
+              0.9811
+            ],
+            "recall_ci95": [
+              0.9536,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.7338,
+              0.9533
+            ],
+            "all_positive_baseline": {
+              "precision": 0.6991150442477876,
+              "recall": 1.0,
+              "f1": 0.8229166666666666,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "confusion_indet_as_pass": {
+            "tp": 79,
+            "fp": 0,
+            "fn": 0,
+            "tn": 34,
+            "n": 113,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 79,
+            "negatives": 34,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.9536,
+              1.0
+            ],
+            "recall_ci95": [
+              0.9536,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.8985,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.6991150442477876,
+              "recall": 1.0,
+              "f1": 0.8229166666666666,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "crash_units": 0
+        },
+        "B-heldout": {
+          "files": 6,
+          "units": 31,
+          "indeterminate": 0,
+          "confusion": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 28,
+            "negatives": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.8794,
+              1.0
+            ],
+            "recall_ci95": [
+              0.8794,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.4385,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.9032258064516129,
+              "recall": 1.0,
+              "f1": 0.9491525423728814,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "confusion_indet_as_fail": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 28,
+            "negatives": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.8794,
+              1.0
+            ],
+            "recall_ci95": [
+              0.8794,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.4385,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.9032258064516129,
+              "recall": 1.0,
+              "f1": 0.9491525423728814,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "confusion_indet_as_pass": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "n": 31,
+            "abstained": 0,
+            "coverage": 1.0,
+            "positives": 28,
+            "negatives": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "precision_ci95": [
+              0.8794,
+              1.0
+            ],
+            "recall_ci95": [
+              0.8794,
+              1.0
+            ],
+            "specificity_ci95": [
+              0.4385,
+              1.0
+            ],
+            "all_positive_baseline": {
+              "precision": 0.9032258064516129,
+              "recall": 1.0,
+              "f1": 0.9491525423728814,
+              "balanced_accuracy": 0.5
+            }
+          },
+          "crash_units": 0
+        }
+      },
+      "file_errors": {},
+      "units": 145,
+      "indeterminate": 1,
+      "confusion": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "n": 140,
+        "abstained": 4,
+        "coverage": 0.9722222222222222,
+        "positives": 107,
+        "negatives": 33,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9653,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9653,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.8957,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.7642857142857142,
+          "recall": 1.0,
+          "f1": 0.8663967611336032,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_fail": {
+        "tp": 107,
+        "fp": 4,
+        "fn": 0,
+        "tn": 33,
+        "n": 144,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 107,
+        "negatives": 37,
+        "precision": 0.963963963963964,
+        "recall": 1.0,
+        "f1": 0.9816513761467891,
+        "accuracy": 0.9722222222222222,
+        "specificity": 0.8918918918918919,
+        "balanced_accuracy": 0.9459459459459459,
+        "mcc": 0.927227935049105,
+        "precision_ci95": [
+          0.911,
+          0.9859
+        ],
+        "recall_ci95": [
+          0.9653,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.7529,
+          0.9571
+        ],
+        "all_positive_baseline": {
+          "precision": 0.7430555555555556,
+          "recall": 1.0,
+          "f1": 0.852589641434263,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "confusion_indet_as_pass": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "tn": 37,
+        "n": 144,
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 107,
+        "negatives": 37,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0,
+        "precision_ci95": [
+          0.9653,
+          1.0
+        ],
+        "recall_ci95": [
+          0.9653,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.9059,
+          1.0
+        ],
+        "all_positive_baseline": {
+          "precision": 0.7430555555555556,
+          "recall": 1.0,
+          "f1": 0.852589641434263,
+          "balanced_accuracy": 0.5
+        }
+      },
+      "predicted_indeterminate": [
+        {
+          "batch": "A-development",
+          "file": "plan_and_tf_combine_graph__tfplan.json",
+          "resource": "aws_s3_bucket.example",
+          "policy_id": "POL-002",
+          "expected": "PASSED",
+          "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+          "predicted": "INDETERMINATE"
+        },
+        {
+          "batch": "A-development",
+          "file": "plan_and_tf_combine_graph__tfplan.json",
+          "resource": "aws_s3_bucket.example_2",
+          "policy_id": "POL-002",
+          "expected": "PASSED",
+          "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+          "predicted": "INDETERMINATE"
+        },
+        {
+          "batch": "A-development",
+          "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+          "resource": "aws_s3_bucket.example",
+          "policy_id": "POL-002",
+          "expected": "PASSED",
+          "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+          "predicted": "INDETERMINATE"
+        },
+        {
+          "batch": "A-development",
+          "file": "plan_and_tf_combine_graph_with_missing_resources__tfplan.json",
+          "resource": "aws_s3_bucket.example_2",
+          "policy_id": "POL-002",
+          "expected": "PASSED",
+          "rationale": "complete PAB in nested module; bucket passed via module variable -> local",
+          "predicted": "INDETERMINATE"
+        },
+        {
+          "batch": "A-development",
+          "file": "plan_with_iam_data_block__tfplan.json",
+          "resource": "aws_s3_bucket.example",
+          "policy_id": "POL-015",
+          "expected": "INDET",
+          "rationale": "bucket policy comes from a data source unknown at plan time",
+          "predicted": "INDETERMINATE"
+        }
+      ],
+      "missing_units": 2,
+      "crash_units": 0,
+      "by_policy": {
+        "POL-001": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "n": 23,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 21,
+          "negatives": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.8454,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8454,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.3424,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.9130434782608695,
+            "recall": 1.0,
+            "f1": 0.9545454545454546,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-002": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 7,
+          "n": 19,
+          "abstained": 4,
+          "coverage": 0.8260869565217391,
+          "positives": 12,
+          "negatives": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.7575,
+            1.0
+          ],
+          "recall_ci95": [
+            0.7575,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.6457,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.631578947368421,
+            "recall": 1.0,
+            "f1": 0.7741935483870968,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-004": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "n": 7,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.6097,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.14285714285714285,
+            "recall": 1.0,
+            "f1": 0.25,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-006": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "n": 23,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 20,
+          "negatives": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.8389,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8389,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.4385,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1": 0.9302325581395349,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-007": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "n": 23,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 22,
+          "negatives": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.8513,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8513,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.2065,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1": 0.9777777777777777,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-008": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "n": 6,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.5655,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-009": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "n": 6,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "negatives": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": null,
+          "recall_ci95": null,
+          "specificity_ci95": [
+            0.6097,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "balanced_accuracy": null
+          }
+        },
+        "POL-010": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 1,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": null,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": null,
+          "all_positive_baseline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": null
+          }
+        },
+        "POL-011": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "n": 7,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 4,
+          "negatives": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.5101,
+            1.0
+          ],
+          "recall_ci95": [
+            0.5101,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.4385,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "POL-012": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 1,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 1,
+          "negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": null,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2065,
+            1.0
+          ],
+          "specificity_ci95": null,
+          "all_positive_baseline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": null
+          }
+        },
+        "POL-013": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 2,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 2,
+          "negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": null,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "specificity_ci95": null,
+          "all_positive_baseline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": null
+          }
+        },
+        "POL-015": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 22,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 22,
+          "negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": null,
+          "balanced_accuracy": null,
+          "mcc": null,
+          "precision_ci95": [
+            0.8513,
+            1.0
+          ],
+          "recall_ci95": [
+            0.8513,
+            1.0
+          ],
+          "specificity_ci95": null,
+          "all_positive_baseline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": null
+          }
+        }
+      }
+    }
+  },
+  "E4": {
+    "v2": {
+      "engine": "v2",
+      "requirements": 15,
+      "rules": 15,
+      "orphan_rules": [],
+      "requirements_sharing_a_rule": [],
+      "link_checks_passed": 119,
+      "link_checks_total": 120,
+      "link_completeness": 0.9916666666666667,
+      "per_check": {
+        "clause_present": 15,
+        "control_present": 15,
+        "source_present": 15,
+        "source_typed_and_graded": 15,
+        "rule_registered": 15,
+        "rule_has_named_test": 15,
+        "triggered_by_authored_scenario": 15,
+        "covered_by_edge_case": 14
+      }
+    }
+  },
+  "E5": {
+    "v2": {
+      "engine": "v2",
+      "findings": 437,
+      "complete_findings": 437,
+      "field_completeness": 1.0,
+      "missing_by_field": {},
+      "findings_with_empty_evidence_dict": 0,
+      "deterministic_replay": true,
+      "input_binding": {
+        "provenance_block_present": true,
+        "fields": [
+          "catalogue_version",
+          "engine_version",
+          "evidence_schema",
+          "plan_sha256",
+          "report_sha256",
+          "requirements_sha256",
+          "rules_sha256",
+          "terraform_version"
+        ],
+        "plan_digest_changes_on_tamper": true,
+        "catalogue_digest_stable": true,
+        "report_digest_verifies": true
+      }
+    }
+  },
+  "E6": {
+    "v2": {
+      "engine": "v2",
+      "reps_per_plan": 200,
+      "authored_all": {
+        "n": 4400,
+        "median_ms": 0.283306,
+        "p95_ms": 0.314677,
+        "max_ms": 0.614092
+      }
+    }
+  },
+  "E7": {
+    "v2": {
+      "engine": "v2",
+      "python_startup": {
+        "n": 30,
+        "median_s": 0.01223322650002956,
+        "p95_s": 0.012886041999990994,
+        "min_s": 0.011996523999982855,
+        "exit_codes": [
+          0
+        ]
+      },
+      "tcac_cli_compliant": {
+        "n": 30,
+        "median_s": 0.06635261849999097,
+        "p95_s": 0.07058067299999493,
+        "min_s": 0.06457761100000425,
+        "exit_codes": [
+          0
+        ]
+      },
+      "tcac_cli_broken": {
+        "n": 30,
+        "median_s": 0.06629096599994,
+        "p95_s": 0.0687180879999687,
+        "min_s": 0.06421815400005926,
+        "exit_codes": [
+          1
+        ]
+      },
+      "tcac_cli_external55": {
+        "n": 30,
+        "median_s": 0.07223230799996827,
+        "p95_s": 0.07419425199998386,
+        "min_s": 0.07025023200003488,
+        "exit_codes": [
+          1
+        ]
+      },
+      "checkov_cli_compliant_canonical": {
+        "n": 10,
+        "median_s": 1.8626016089999666,
+        "p95_s": 1.8983610809999618,
+        "min_s": 1.8264222399999426,
+        "exit_codes": [
+          1
+        ]
+      },
+      "checkov_cli_external55": {
+        "n": 10,
+        "median_s": 2.0709720340000217,
+        "p95_s": 2.1217989259999968,
+        "min_s": 2.0253555279999773,
+        "exit_codes": [
+          1
+        ]
+      },
+      "tcac_cli_overhead_over_python_s": 0.05411939199996141
+    }
+  },
+  "E8": {
+    "v2": {
+      "engine": "v2",
+      "rows": [
+        {
+          "resources": 10,
+          "reps": 20,
+          "median_s": 0.00028737999997474617,
+          "findings": 20,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 100,
+          "reps": 20,
+          "median_s": 0.002188936000038666,
+          "findings": 173,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 500,
+          "reps": 20,
+          "median_s": 0.010796272499987936,
+          "findings": 853,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 1000,
+          "reps": 20,
+          "median_s": 0.022368280000023333,
+          "findings": 1703,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 2000,
+          "reps": 5,
+          "median_s": 0.04532729700008531,
+          "findings": 3403,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 5000,
+          "reps": 5,
+          "median_s": 0.11924330800002281,
+          "findings": 8503,
+          "overall": "PASSED"
+        },
+        {
+          "resources": 10000,
+          "reps": 3,
+          "median_s": 0.26875540900005035,
+          "findings": 17003,
+          "overall": "PASSED"
+        }
+      ],
+      "loglog_slope_largest4": 1.0764295967176805
+    }
+  },
+  "E9": {
+    "x": {
+      "mapping": {
+        "POL-001": [
+          "CKV_AWS_19"
+        ],
+        "POL-002": [
+          "CKV2_AWS_6",
+          "CKV_AWS_20",
+          "CKV_AWS_57"
+        ],
+        "POL-004": [
+          "CKV_AWS_62"
+        ],
+        "POL-005": [
+          "CKV_AWS_67",
+          "CKV_AWS_251"
+        ],
+        "POL-006": [
+          "CKV_AWS_21"
+        ],
+        "POL-007": [
+          "CKV_AWS_18"
+        ],
+        "POL-008": [
+          "CKV_AWS_24",
+          "CKV_AWS_25"
+        ],
+        "POL-009": [
+          "CKV_AWS_277"
+        ],
+        "POL-011": [
+          "CKV_AWS_286"
+        ],
+        "POL-012": [
+          "CKV_AWS_3"
+        ],
+        "POL-013": [
+          "CKV_AWS_16"
+        ],
+        "POL-014": [
+          "CKV_AWS_36"
+        ],
+        "POL-015": [
+          "CKV_AWS_379"
+        ]
+      },
+      "no_or_weak_equivalent": {
+        "POL-003": "no built-in equivalent (organisation-specific tag schema; custom policy needed)",
+        "POL-005": "CKV_AWS_67/251 evaluate existing trails only; absence of any trail cannot be expressed as a per-resource check",
+        "POL-010": "no built-in equivalent for 'no aws_iam_access_key in code' (CKV_AWS_348 targets root keys, CKV_AWS_273 IAM users)",
+        "POL-015": "CKV_AWS_379 is attached to aws_s3_bucket_acl in the 3.3.19 catalogue; weak equivalence"
+      },
+      "comparable_policies": [
+        "POL-001",
+        "POL-002",
+        "POL-004",
+        "POL-005",
+        "POL-006",
+        "POL-007",
+        "POL-008",
+        "POL-009",
+        "POL-011",
+        "POL-012",
+        "POL-013",
+        "POL-014",
+        "POL-015"
+      ],
+      "authored": {
+        "checkov": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 10,
+          "tn": 250,
+          "n": 286,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 36,
+          "negatives": 250,
+          "precision": 1.0,
+          "recall": 0.7222222222222222,
+          "f1": 0.8387096774193548,
+          "accuracy": 0.965034965034965,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.8611111111111112,
+          "mcc": 0.8333333333333334,
+          "precision_ci95": [
+            0.8713,
+            1.0
+          ],
+          "recall_ci95": [
+            0.5601,
+            0.8415
+          ],
+          "specificity_ci95": [
+            0.9849,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.1258741258741259,
+            "recall": 1.0,
+            "f1": 0.2236024844720497,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 250,
+          "n": 286,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 36,
+          "negatives": 250,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.9036,
+            1.0
+          ],
+          "recall_ci95": [
+            0.9036,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.9849,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.1258741258741259,
+            "recall": 1.0,
+            "f1": 0.2236024844720497,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.8196721311475408,
+        "checkov_not_evaluated": 28,
+        "tcac_indeterminate_excluded": 0,
+        "agree": 276,
+        "units_compared": 286,
+        "per_policy": {
+          "POL-001": {
+            "checkov": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null,
+              "accuracy": 0.8636363636363636,
+              "specificity": 1.0,
+              "balanced_accuracy": 0.5,
+              "mcc": null,
+              "precision_ci95": null,
+              "recall_ci95": [
+                0.0,
+                0.5615
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 0.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 19,
+            "units_compared": 22
+          },
+          "POL-002": {
+            "checkov": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-004": {
+            "checkov": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-005": {
+            "checkov": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null,
+              "accuracy": 0.8636363636363636,
+              "specificity": 1.0,
+              "balanced_accuracy": 0.5,
+              "mcc": null,
+              "precision_ci95": null,
+              "recall_ci95": [
+                0.0,
+                0.5615
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 0.0,
+            "checkov_not_evaluated": 3,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 19,
+            "units_compared": 22
+          },
+          "POL-006": {
+            "checkov": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-007": {
+            "checkov": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 20,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 2,
+              "negatives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.3424,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8389,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.09090909090909091,
+                "recall": 1.0,
+                "f1": 0.16666666666666666,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-008": {
+            "checkov": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "tn": 17,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 5,
+              "negatives": 17,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.5655,
+                1.0
+              ],
+              "recall_ci95": [
+                0.5655,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8157,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.22727272727272727,
+                "recall": 1.0,
+                "f1": 0.37037037037037035,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "tn": 17,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 5,
+              "negatives": 17,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.5655,
+                1.0
+              ],
+              "recall_ci95": [
+                0.5655,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8157,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.22727272727272727,
+                "recall": 1.0,
+                "f1": 0.37037037037037035,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-009": {
+            "checkov": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-011": {
+            "checkov": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "accuracy": 0.9545454545454546,
+              "specificity": 1.0,
+              "balanced_accuracy": 0.8333333333333333,
+              "mcc": 0.7958224257542214,
+              "precision_ci95": [
+                0.3424,
+                1.0
+              ],
+              "recall_ci95": [
+                0.2077,
+                0.9385
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 0.7755102040816328,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 21,
+            "units_compared": 22
+          },
+          "POL-012": {
+            "checkov": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-013": {
+            "checkov": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 0,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-014": {
+            "checkov": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 21,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 1,
+              "negatives": 21,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.2065,
+                1.0
+              ],
+              "recall_ci95": [
+                0.2065,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8454,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.045454545454545456,
+                "recall": 1.0,
+                "f1": 0.08695652173913043,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 21,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 1,
+              "negatives": 21,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.2065,
+                1.0
+              ],
+              "recall_ci95": [
+                0.2065,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8454,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.045454545454545456,
+                "recall": 1.0,
+                "f1": 0.08695652173913043,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 1.0,
+            "checkov_not_evaluated": 3,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 22,
+            "units_compared": 22
+          },
+          "POL-015": {
+            "checkov": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null,
+              "accuracy": 0.8636363636363636,
+              "specificity": 1.0,
+              "balanced_accuracy": 0.5,
+              "mcc": null,
+              "precision_ci95": null,
+              "recall_ci95": [
+                0.0,
+                0.5615
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "tcac_v2": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "n": 22,
+              "abstained": 0,
+              "coverage": 1.0,
+              "positives": 3,
+              "negatives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 1.0,
+              "mcc": 1.0,
+              "precision_ci95": [
+                0.4385,
+                1.0
+              ],
+              "recall_ci95": [
+                0.4385,
+                1.0
+              ],
+              "specificity_ci95": [
+                0.8318,
+                1.0
+              ],
+              "all_positive_baseline": {
+                "precision": 0.13636363636363635,
+                "recall": 1.0,
+                "f1": 0.24,
+                "balanced_accuracy": 0.5
+              }
+            },
+            "kappa_checkov_vs_tcac": 0.0,
+            "checkov_not_evaluated": 22,
+            "tcac_indeterminate_excluded": 0,
+            "agree": 19,
+            "units_compared": 22
+          }
+        }
+      },
+      "external": {
+        "checkov": {
+          "tp": 58,
+          "fp": 1,
+          "fn": 48,
+          "tn": 32,
+          "n": 139,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 106,
+          "negatives": 33,
+          "precision": 0.9830508474576272,
+          "recall": 0.5471698113207547,
+          "f1": 0.7030303030303029,
+          "accuracy": 0.6474820143884892,
+          "specificity": 0.9696969696969697,
+          "balanced_accuracy": 0.7584333905088623,
+          "mcc": 0.44495646808596356,
+          "precision_ci95": [
+            0.91,
+            0.997
+          ],
+          "recall_ci95": [
+            0.4524,
+            0.6386
+          ],
+          "specificity_ci95": [
+            0.8468,
+            0.9946
+          ],
+          "all_positive_baseline": {
+            "precision": 0.762589928057554,
+            "recall": 1.0,
+            "f1": 0.8653061224489796,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "tcac_v2": {
+          "tp": 106,
+          "fp": 0,
+          "fn": 0,
+          "tn": 33,
+          "n": 139,
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 106,
+          "negatives": 33,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "precision_ci95": [
+            0.965,
+            1.0
+          ],
+          "recall_ci95": [
+            0.965,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.8957,
+            1.0
+          ],
+          "all_positive_baseline": {
+            "precision": 0.762589928057554,
+            "recall": 1.0,
+            "f1": 0.8653061224489796,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "kappa_checkov_vs_tcac": 0.3467919823535053,
+        "checkov_not_evaluated": 24,
+        "tcac_indeterminate_excluded": 4,
+        "agree": 90,
+        "units_compared": 139,
+        "units": 143,
+        "checkov_parse_errors": {}
+      }
+    },
+    "per_rule": {
+      "totals": {
+        "authored": {
+          "units": 286,
+          "agree": 276,
+          "tcac_indeterminate_excluded": 0
+        },
+        "real": {
+          "units": 139,
+          "agree": 90,
+          "tcac_indeterminate_excluded": 4
+        }
+      }
+    }
+  }
+}

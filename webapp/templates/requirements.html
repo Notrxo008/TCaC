@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Requirements{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Compliance Requirements Catalogue</h1>
+  <p class="lead">
+    Each requirement is the bridge between a written governance clause and an
+    executable Policy-as-Code rule. The <em>mapped policy</em> column shows
+    which check enforces the requirement at scan time.
+  </p>
+</section>
+
+<div class="req-grid">
+  {% for rid, r in requirements.items() %}
+    <article class="req-card sev-border-{{ r.severity|lower }}">
+      <header class="req-head">
+        <div>
+          <span class="mono req-id">{{ rid }}</span>
+          <span class="sev sev-{{ r.severity|lower }}">{{ r.severity }}</span>
+        </div>
+        <span class="mono pill pill-policy">{{ r.mapped_policy_id }}</span>
+      </header>
+      <h3>{{ r.legal_or_policy_clause }}</h3>
+      <dl class="req-dl">
+        <dt>Source framework</dt>
+        <dd>{{ r.source_framework }}</dd>
+
+        <dt>Technical control</dt>
+        <dd>{{ r.technical_control }}</dd>
+
+        <dt>Mapped policy</dt>
+        <dd>
+          <span class="mono">{{ r.mapped_policy_id }}</span> —
+          {{ policy_descriptions.get(r.mapped_policy_id, "no description") }}
+        </dd>
+
+        <dt>Remediation</dt>
+        <dd>{{ r.remediation }}</dd>
+      </dl>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{
+  "engine": "v2",
+  "rows": [
+    {
+      "resources": 10,
+      "reps": 20,
+      "median_s": 0.00028737999997474617,
+      "findings": 20,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 100,
+      "reps": 20,
+      "median_s": 0.002188936000038666,
+      "findings": 173,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 500,
+      "reps": 20,
+      "median_s": 0.010796272499987936,
+      "findings": 853,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 1000,
+      "reps": 20,
+      "median_s": 0.022368280000023333,
+      "findings": 1703,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 2000,
+      "reps": 5,
+      "median_s": 0.04532729700008531,
+      "findings": 3403,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 5000,
+      "reps": 5,
+      "median_s": 0.11924330800002281,
+      "findings": 8503,
+      "overall": "PASSED"
+    },
+    {
+      "resources": 10000,
+      "reps": 3,
+      "median_s": 0.26875540900005035,
+      "findings": 17003,
+      "overall": "PASSED"
+    }
+  ],
+  "loglog_slope_largest4": 1.0764295967176805
+}

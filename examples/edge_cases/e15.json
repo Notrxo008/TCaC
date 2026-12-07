@@ -1,0 +1,33 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_user_policy.p",
+          "mode": "managed",
+          "type": "aws_iam_user_policy",
+          "name": "p",
+          "values": {
+            "user": "u",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}"
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_user_policy.p",
+          "mode": "managed",
+          "type": "aws_iam_user_policy",
+          "name": "p",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

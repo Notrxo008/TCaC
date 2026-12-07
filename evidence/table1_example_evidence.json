@@ -1,0 +1,1945 @@
+{
+  "scan_id": "SCAN-20261206-6A7CFF",
+  "timestamp": "2026-12-06T03:46:23Z",
+  "overall_result": "FAILED",
+  "summary": {
+    "total_checks": 61,
+    "passed": 14,
+    "failed": 46,
+    "indeterminate": 0,
+    "not_applicable": 1
+  },
+  "scope_statement": "Results describe whether the declared Terraform configuration satisfies each technical control. They are technical evidence that can support an audit; they are not a determination of legal or regulatory compliance.",
+  "results": [
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "S3 bucket encryption is not declared.",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": false
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "S3 bucket encryption is not declared.",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": false
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "S3 bucket encryption is not declared.",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": false
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "S3 bucket encryption is not declared.",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": false
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.logs",
+      "result": "PASSED",
+      "severity": "High",
+      "reason": "S3 bucket declares server-side encryption inline (aws:kms).",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": true,
+        "algorithm": "aws:kms",
+        "declared_by": "aws_s3_bucket.logs"
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "policy_id": "POL-001",
+      "source_framework": "Internal policy; NIST SP 800-53 SC-28; ISO/IEC 27001:2022 A.8.24",
+      "legal_or_policy_clause": "Sensitive data storage must be encrypted at rest.",
+      "technical_control": "All S3 buckets must declare server-side encryption (inline or via aws_s3_bucket_server_side_encryption_configuration).",
+      "resource": "aws_s3_bucket.operations",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "S3 bucket encryption is not declared.",
+      "remediation": "Enable server-side encryption (AES256 or aws:kms) on the S3 bucket via aws_s3_bucket_server_side_encryption_configuration.",
+      "evidence": {
+        "encryption_enabled": false
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data-at-rest encryption policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "ISO/IEC 27001:2022 Annex A 8.24",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket has public ACL 'public-read'.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "public-read",
+        "declared_by": [
+          "aws_s3_bucket.data"
+        ]
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket does not have a complete public_access_block attached.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "private",
+        "public_access_block": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket does not have a complete public_access_block attached.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "private",
+        "public_access_block": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket does not have a complete public_access_block attached.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "private",
+        "public_access_block": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.logs",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket does not have a complete public_access_block attached.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "log-delivery-write",
+        "public_access_block": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "policy_id": "POL-002",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.4; NIST SP 800-53 AC-3",
+      "legal_or_policy_clause": "Public access to sensitive data must be prevented.",
+      "technical_control": "S3 buckets must not carry a public ACL and must have a complete public-access block.",
+      "resource": "aws_s3_bucket.operations",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "S3 bucket does not have a complete public_access_block attached.",
+      "remediation": "Attach aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, and restrict_public_buckets set to true.",
+      "evidence": {
+        "acl": "private",
+        "public_access_block": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.4",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-3",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_db_instance.default",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-rds"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_ebs_volume.web_host_storage",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Name": "123456789123-acme-corp-ebs"
+        },
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_iam_role.ec2role",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-role"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_iam_role.iam_for_eks",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {},
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_iam_role.iam_for_lambda",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {},
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_instance.db_app",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Name": "123456789123-acme-corp-dbapp"
+        },
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_instance.web_host",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Name": "123456789123-acme-corp-ec2"
+        },
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_kms_key.logs_key",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {},
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-data"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {},
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-financials"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-flowlogs"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.logs",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-logs"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_s3_bucket.operations",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-operations"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_security_group.default",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {
+          "Environment": "123456789123-acme-corp",
+          "Name": "123456789123-acme-corp-rds-sg"
+        },
+        "missing_tags": [
+          "Owner",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "policy_id": "POL-003",
+      "source_framework": "Internal tagging policy; NIST SP 800-53 CM-8",
+      "legal_or_policy_clause": "All resources must be attributable to an owner and environment for governance.",
+      "technical_control": "All taggable resources must carry the required tags: Owner, Environment, DataClassification.",
+      "resource": "aws_security_group.web-node",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "Missing required tags: ['Owner', 'Environment', 'DataClassification'].",
+      "remediation": "Add the required tags (Owner, Environment, DataClassification) to the resource definition.",
+      "evidence": {
+        "tags": {},
+        "missing_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ],
+        "required_tags": [
+          "Owner",
+          "Environment",
+          "DataClassification"
+        ]
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Resource tagging / ownership policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CM-8",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "policy_id": "POL-004",
+      "source_framework": "CIS AWS Foundations v5.0.0 1.15; NIST SP 800-53 AC-6",
+      "legal_or_policy_clause": "Principle of least privilege must be enforced for identities.",
+      "technical_control": "IAM policy documents (managed or inline) must not allow Action='*' on Resource='*'.",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "IAM policy does not grant wildcard admin access.",
+      "remediation": "Scope the IAM policy to specific actions and resources required by the workload.",
+      "evidence": {
+        "statements_checked": 1
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 1.15",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-6",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "policy_id": "POL-004",
+      "source_framework": "CIS AWS Foundations v5.0.0 1.15; NIST SP 800-53 AC-6",
+      "legal_or_policy_clause": "Principle of least privilege must be enforced for identities.",
+      "technical_control": "IAM policy documents (managed or inline) must not allow Action='*' on Resource='*'.",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "IAM policy does not grant wildcard admin access.",
+      "remediation": "Scope the IAM policy to specific actions and resources required by the workload.",
+      "evidence": {
+        "statements_checked": 1
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 1.15",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-6",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "policy_id": "POL-005",
+      "source_framework": "CIS AWS Foundations v5.0.0 3.1; NIST SP 800-53 AU-2, AU-12; SOC 2 CC7.2",
+      "legal_or_policy_clause": "Audit logs of management activity must be captured for accountability.",
+      "technical_control": "At least one enabled, multi-region CloudTrail must be defined.",
+      "resource": "plan",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No aws_cloudtrail resource is defined in the plan.",
+      "remediation": "Provision an aws_cloudtrail resource with enable_logging=true and is_multi_region_trail=true.",
+      "evidence": {
+        "cloudtrail_count": 0
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 3.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2/AU-12",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "AICPA Trust Services Criteria CC7.2 (SOC 2)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 versioning is not enabled.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "PASSED",
+      "severity": "Medium",
+      "reason": "S3 versioning enabled inline.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": {
+          "enabled": true,
+          "mfa_delete": false
+        }
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 versioning is not enabled.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 versioning is not enabled.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.logs",
+      "result": "PASSED",
+      "severity": "Medium",
+      "reason": "S3 versioning enabled inline.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": {
+          "enabled": true,
+          "mfa_delete": false
+        }
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "policy_id": "POL-006",
+      "source_framework": "Internal policy; NIST SP 800-53 CP-9",
+      "legal_or_policy_clause": "Critical data must be protected against accidental or malicious overwrite.",
+      "technical_control": "S3 buckets must have versioning enabled.",
+      "resource": "aws_s3_bucket.operations",
+      "result": "PASSED",
+      "severity": "Medium",
+      "reason": "S3 versioning enabled inline.",
+      "remediation": "Attach aws_s3_bucket_versioning with versioning_configuration.status = 'Enabled'.",
+      "evidence": {
+        "versioning": {
+          "enabled": true,
+          "mfa_delete": false
+        }
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Data protection / backup policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 CP-9",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 access logging is not enabled.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "logging": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "PASSED",
+      "severity": "Medium",
+      "reason": "S3 access logging declared inline.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "target_bucket": "(unknown at plan time)"
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 access logging is not enabled.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "logging": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 access logging is not enabled.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "logging": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.logs",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 access logging is not enabled.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "logging": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "policy_id": "POL-007",
+      "source_framework": "Internal policy; NIST SP 800-53 AU-2",
+      "legal_or_policy_clause": "Access to storage resources must be logged for forensic review.",
+      "technical_control": "S3 buckets must have server-access logging enabled.",
+      "resource": "aws_s3_bucket.operations",
+      "result": "FAILED",
+      "severity": "Medium",
+      "reason": "S3 access logging is not enabled.",
+      "remediation": "Attach aws_s3_bucket_logging pointing at a dedicated log bucket.",
+      "evidence": {
+        "logging": null
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Logging and monitoring policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-2",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "policy_id": "POL-008",
+      "source_framework": "CIS AWS Foundations v5.0.0 5.3, 5.4; NIST SP 800-53 SC-7",
+      "legal_or_policy_clause": "Administrative ports must not be exposed to the public internet.",
+      "technical_control": "Security-group ingress (inline or standalone rules) must not allow SSH (22) or RDP (3389) from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group.default",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "No admin ports (SSH/RDP) exposed to 0.0.0.0/0 or ::/0.",
+      "remediation": "Restrict the ingress rule to a known corporate CIDR or VPN range; do not use 0.0.0.0/0 or ::/0.",
+      "evidence": {
+        "rules_checked": 0
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 5.3 (0.0.0.0/0) and 5.4 (::/0)",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "policy_id": "POL-008",
+      "source_framework": "CIS AWS Foundations v5.0.0 5.3, 5.4; NIST SP 800-53 SC-7",
+      "legal_or_policy_clause": "Administrative ports must not be exposed to the public internet.",
+      "technical_control": "Security-group ingress (inline or standalone rules) must not allow SSH (22) or RDP (3389) from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group.web-node",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "Admin port(s) exposed to the public internet: ['SSH'].",
+      "remediation": "Restrict the ingress rule to a known corporate CIDR or VPN range; do not use 0.0.0.0/0 or ::/0.",
+      "evidence": {
+        "violations": [
+          {
+            "rule_index": 0,
+            "port": 22,
+            "service": "SSH",
+            "from_port": 22,
+            "to_port": 22,
+            "protocol": "tcp",
+            "cidrs": [
+              "0.0.0.0/0"
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 5.3 (0.0.0.0/0) and 5.4 (::/0)",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "policy_id": "POL-008",
+      "source_framework": "CIS AWS Foundations v5.0.0 5.3, 5.4; NIST SP 800-53 SC-7",
+      "legal_or_policy_clause": "Administrative ports must not be exposed to the public internet.",
+      "technical_control": "Security-group ingress (inline or standalone rules) must not allow SSH (22) or RDP (3389) from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group_rule.ingress",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "No admin ports (SSH/RDP) exposed to 0.0.0.0/0 or ::/0.",
+      "remediation": "Restrict the ingress rule to a known corporate CIDR or VPN range; do not use 0.0.0.0/0 or ::/0.",
+      "evidence": {
+        "rules_checked": 1
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 5.3 (0.0.0.0/0) and 5.4 (::/0)",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "policy_id": "POL-009",
+      "source_framework": "Internal network policy; NIST SP 800-53 SC-7(5)",
+      "legal_or_policy_clause": "Default-allow-all ingress on security groups is prohibited.",
+      "technical_control": "Security-group ingress must not allow all protocols or the full port range from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group.default",
+      "result": "PASSED",
+      "severity": "High",
+      "reason": "No wide-open public ingress.",
+      "remediation": "Replace the wide-open rule with explicit per-port rules scoped to a known source.",
+      "evidence": {
+        "rules_checked": 0
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Network segmentation policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7(5) deny by default",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "policy_id": "POL-009",
+      "source_framework": "Internal network policy; NIST SP 800-53 SC-7(5)",
+      "legal_or_policy_clause": "Default-allow-all ingress on security groups is prohibited.",
+      "technical_control": "Security-group ingress must not allow all protocols or the full port range from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group.web-node",
+      "result": "PASSED",
+      "severity": "High",
+      "reason": "No wide-open public ingress.",
+      "remediation": "Replace the wide-open rule with explicit per-port rules scoped to a known source.",
+      "evidence": {
+        "rules_checked": 2
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Network segmentation policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7(5) deny by default",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "policy_id": "POL-009",
+      "source_framework": "Internal network policy; NIST SP 800-53 SC-7(5)",
+      "legal_or_policy_clause": "Default-allow-all ingress on security groups is prohibited.",
+      "technical_control": "Security-group ingress must not allow all protocols or the full port range from 0.0.0.0/0 or ::/0.",
+      "resource": "aws_security_group_rule.ingress",
+      "result": "PASSED",
+      "severity": "High",
+      "reason": "No wide-open public ingress.",
+      "remediation": "Replace the wide-open rule with explicit per-port rules scoped to a known source.",
+      "evidence": {
+        "rules_checked": 1
+      },
+      "sources": [
+        {
+          "type": "internal_policy",
+          "ref": "Network segmentation policy",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-7(5) deny by default",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "policy_id": "POL-010",
+      "source_framework": "CIS AWS Foundations v5.0.0 1.20; NIST SP 800-53 IA-5",
+      "legal_or_policy_clause": "Identities must not be authenticated with long-lived static credentials where avoidable.",
+      "technical_control": "aws_iam_access_key resources must not be defined in infrastructure code.",
+      "resource": "aws_iam_access_key.user",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "Long-lived IAM access key is provisioned in code. Use roles or SSO instead.",
+      "remediation": "Use IAM roles + temporary STS credentials, SSO, or federated identity instead of static access keys.",
+      "evidence": {
+        "user": "123456789123-acme-corp-user"
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 1.20 (central/federated identity)",
+          "mapping": "informative"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 IA-5",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "policy_id": "POL-011",
+      "source_framework": "NIST SP 800-53 AC-6",
+      "legal_or_policy_clause": "IAM policies must not grant privilege-escalation primitives.",
+      "technical_control": "IAM policy documents must not allow privilege-escalation actions (e.g. iam:PassRole, iam:CreatePolicyVersion, iam:Attach*Policy, iam:Put*Policy), including via wildcards, on Resource='*'.",
+      "resource": "aws_iam_role_policy.ec2policy",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "No privilege-escalation primitives granted with wildcard resources.",
+      "remediation": "Restrict privilege-escalation actions to specific role ARNs; never combine them with Resource='*'.",
+      "evidence": {
+        "statements_checked": 1
+      },
+      "sources": [
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-6",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "policy_id": "POL-011",
+      "source_framework": "NIST SP 800-53 AC-6",
+      "legal_or_policy_clause": "IAM policies must not grant privilege-escalation primitives.",
+      "technical_control": "IAM policy documents must not allow privilege-escalation actions (e.g. iam:PassRole, iam:CreatePolicyVersion, iam:Attach*Policy, iam:Put*Policy), including via wildcards, on Resource='*'.",
+      "resource": "aws_iam_user_policy.userpolicy",
+      "result": "PASSED",
+      "severity": "Critical",
+      "reason": "No privilege-escalation primitives granted with wildcard resources.",
+      "remediation": "Restrict privilege-escalation actions to specific role ARNs; never combine them with Resource='*'.",
+      "evidence": {
+        "statements_checked": 1
+      },
+      "sources": [
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AC-6",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-012",
+      "policy_id": "POL-012",
+      "source_framework": "CIS AWS Foundations v5.0.0 5.1.1; NIST SP 800-53 SC-28",
+      "legal_or_policy_clause": "Block storage volumes must be encrypted at rest.",
+      "technical_control": "All aws_ebs_volume resources must declare encrypted = true.",
+      "resource": "aws_ebs_volume.web_host_storage",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "EBS volume is not encrypted at rest.",
+      "remediation": "Set encrypted = true on the aws_ebs_volume; supply a kms_key_id for customer-managed keys.",
+      "evidence": {
+        "encrypted": false
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 5.1.1 (account default EBS encryption)",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-013",
+      "policy_id": "POL-013",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.2.1; NIST SP 800-53 SC-28; GDPR Art. 32(1)(a)",
+      "legal_or_policy_clause": "Production databases storing personal data must be encrypted at rest.",
+      "technical_control": "All aws_db_instance resources must declare storage_encrypted = true.",
+      "resource": "aws_db_instance.default",
+      "result": "FAILED",
+      "severity": "Critical",
+      "reason": "RDS storage is not encrypted at rest.",
+      "remediation": "Enable storage_encrypted = true on RDS instances and supply a CMK via kms_key_id.",
+      "evidence": {
+        "storage_encrypted": false
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.2.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-28",
+          "mapping": "partial"
+        },
+        {
+          "type": "regulation",
+          "ref": "Regulation (EU) 2016/679 (GDPR) Art. 32(1)(a)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-014",
+      "policy_id": "POL-014",
+      "source_framework": "CIS AWS Foundations v5.0.0 3.2; NIST SP 800-53 AU-9",
+      "legal_or_policy_clause": "Audit log integrity must be tamper-evident.",
+      "technical_control": "aws_cloudtrail resources must enable log-file validation.",
+      "resource": "plan",
+      "result": "NOT_APPLICABLE",
+      "severity": "High",
+      "reason": "No CloudTrail present (POL-005 covers this).",
+      "remediation": "Set enable_log_file_validation = true on the aws_cloudtrail resource.",
+      "evidence": {
+        "cloudtrail_count": 0
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 3.2",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 AU-9",
+          "mapping": "partial"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.data",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.data_science",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.financials",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.flowbucket",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.logs",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "policy_id": "POL-015",
+      "source_framework": "CIS AWS Foundations v5.0.0 2.1.1; NIST SP 800-53 SC-8; PCI DSS v4.0.1 Req. 4.2.1",
+      "legal_or_policy_clause": "Data in transit to/from object storage must use TLS.",
+      "technical_control": "S3 bucket policies must deny requests with aws:SecureTransport=false.",
+      "resource": "aws_s3_bucket.operations",
+      "result": "FAILED",
+      "severity": "High",
+      "reason": "No bucket policy denies non-TLS requests (aws:SecureTransport=false).",
+      "remediation": "Attach an aws_s3_bucket_policy with a Deny statement for aws:SecureTransport=false.",
+      "evidence": {
+        "policy": null
+      },
+      "sources": [
+        {
+          "type": "benchmark",
+          "ref": "CIS AWS Foundations Benchmark v5.0.0 2.1.1",
+          "mapping": "direct"
+        },
+        {
+          "type": "standard",
+          "ref": "NIST SP 800-53 Rev.5 SC-8",
+          "mapping": "partial"
+        },
+        {
+          "type": "standard",
+          "ref": "PCI DSS v4.0.1 Req. 4.2.1 (only where cardholder data is stored)",
+          "mapping": "informative"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "evidence_schema": "tcac-evidence/3",
+    "engine_version": "tcac-2.1.0",
+    "plan_sha256": "d09b89e04270806986cd8daf34b40d5bc8f7797639f067b31bae76178a57bfdf",
+    "terraform_version": "0.12.23",
+    "requirements_sha256": "70fa8a510bbb6dc000cb823888eb6b2463c1614c66f740a8a9b7211b36245363",
+    "catalogue_version": "2.0.0",
+    "rules_sha256": "7cc97c7123b77e6bc1ae2ac63c038842d2dc736bbb392c9426a6d578f97c0b96",
+    "report_sha256": "fe4509ee1ca39c98a68890d07f545f2ff25d6ed889b6a14795ed73a30035631c"
+  }
+}

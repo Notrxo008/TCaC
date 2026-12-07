@@ -1,0 +1,51 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudtrail.t1",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "t1",
+          "values": {
+            "name": "t1",
+            "is_multi_region_trail": true,
+            "enable_log_file_validation": true
+          }
+        },
+        {
+          "address": "aws_cloudtrail.t2",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "t2",
+          "values": {
+            "name": "t2",
+            "is_multi_region_trail": false
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudtrail.t1",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "t1",
+          "expressions": {}
+        },
+        {
+          "address": "aws_cloudtrail.t2",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "t2",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

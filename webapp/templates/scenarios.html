@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Scenarios{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Scenario Catalogue</h1>
+  <p class="lead">
+    Each pre-built scenario isolates a specific failure mode (or a deliberate
+    combination). They are the test corpus for the policy engine and the
+    evidence base for the research paper. Click <em>Run scan</em> to evaluate
+    one against the active policy catalogue.
+  </p>
+</section>
+
+{% if not scenarios %}
+  <div class="card"><div class="card-body">
+    <p class="muted">No scenarios found. Generate them with
+      <code>python examples/scenarios/_generate.py</code>.</p>
+  </div></div>
+{% else %}
+
+<section class="scenario-grid">
+  {% for s in scenarios %}
+    <article class="scenario-card">
+      <header>
+        <span class="mono small muted">{{ s.file }}</span>
+        {% if s.expected_failed_policies %}
+          <span class="pill pill-failed">{{ s.expected_failed_policies|length }} fail{{ 's' if s.expected_failed_policies|length != 1 else '' }}</span>
+        {% else %}
+          <span class="pill pill-passed">all pass</span>
+        {% endif %}
+      </header>
+      <h3>{{ s.name }}</h3>
+      <p class="muted">{{ s.description }}</p>
+      <div class="scenario-policies">
+        {% for pid in s.expected_failed_policies %}
+          <span class="pill pill-policy mono">{{ pid }}</span>
+        {% endfor %}
+        {% if not s.expected_failed_policies %}
+          <span class="muted small">No expected failures.</span>
+        {% endif %}
+      </div>
+      <form method="POST" action="{{ url_for('scenarios_scan', name=s.file) }}">
+        <button type="submit" class="btn btn-primary btn-sm">Run scan →</button>
+      </form>
+    </article>
+  {% endfor %}
+</section>
+
+{% endif %}
+{% endblock %}

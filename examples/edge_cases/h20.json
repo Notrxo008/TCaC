@@ -1,0 +1,33 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.6.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.d",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "d",
+          "values": {
+            "engine": "mysql",
+            "storage_encrypted": true
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.d",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "d",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

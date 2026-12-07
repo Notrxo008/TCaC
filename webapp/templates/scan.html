@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}New Scan{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Run a new compliance scan</h1>
+  <p class="lead">
+    Upload or paste a Terraform plan JSON file. The engine evaluates every
+    resource against the active Policy-as-Code rules and produces a traceable
+    audit record.
+  </p>
+</section>
+
+<form method="POST" enctype="multipart/form-data" class="card scan-form">
+  <div class="card-body">
+    <div class="tabbed">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="upload">Upload file</button>
+        <button type="button" class="tab" data-tab="paste">Paste JSON</button>
+        <button type="button" class="tab" data-tab="sample">Use sample</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="upload">
+        <label class="drop" for="plan_file">
+          <div class="drop-icon">⇪</div>
+          <div>
+            <strong>Drag a Terraform plan JSON file here</strong>
+            <p class="muted">…or click to browse. Max 5&nbsp;MB.</p>
+          </div>
+          <input type="file" name="plan_file" id="plan_file" accept=".json,application/json" />
+          <div class="file-chip" id="file_chip" hidden></div>
+        </label>
+      </div>
+
+      <div class="tab-panel" data-panel="paste">
+        <label for="plan_json"><strong>Paste plan JSON</strong></label>
+        <textarea id="plan_json" name="plan_json" rows="14" placeholder='{ "resources": [ ... ] }'></textarea>
+      </div>
+
+      <div class="tab-panel" data-panel="sample">
+        <p>Load a bundled example into the paste tab:</p>
+        <div class="sample-buttons">
+          {% if samples.compliant %}
+            <button type="button" class="btn btn-ghost" data-sample='{{ samples.compliant|tojson }}'>Compliant plan (all pass)</button>
+          {% endif %}
+          {% if samples.non_compliant %}
+            <button type="button" class="btn btn-ghost" data-sample='{{ samples.non_compliant|tojson }}'>Non-compliant plan (multiple fail)</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-foot">
+    <button type="submit" class="btn btn-primary">Run scan →</button>
+    <a href="{{ url_for('index') }}" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>
+
+<section class="card">
+  <div class="card-head"><h2>What this scan checks</h2></div>
+  <div class="card-body">
+    <ul class="check-list">
+      <li><span class="pill pill-failed">POL-001</span> S3 buckets must enable server-side encryption.</li>
+      <li><span class="pill pill-failed">POL-002</span> S3 buckets must block all public access.</li>
+      <li><span class="pill pill-failed">POL-003</span> Resources must carry Owner, Environment, DataClassification tags.</li>
+      <li><span class="pill pill-failed">POL-004</span> IAM policies must not grant <code>Action="*"</code> on <code>Resource="*"</code>.</li>
+      <li><span class="pill pill-failed">POL-005</span> At least one enabled, multi-region CloudTrail must exist.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
